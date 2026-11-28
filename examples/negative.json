@@ -1,0 +1,13 @@
+{
+  "steps": [
+    {
+      "id": "retrieve",
+      "outcome": "ok"
+    },
+    {
+      "id": "tool",
+      "outcome": "denied"
+    }
+  ],
+  "expected_failure": "timeout"
+}

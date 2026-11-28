@@ -22,6 +22,22 @@ class RegressionTests(unittest.TestCase):
         environment = dict(os.environ, PYTHONPATH=str(ROOT / "src"))
         return subprocess.run(command, capture_output=True, text=True, env=environment)
 
+    def test_documented_negative_cli_exit(self):
+        run = self.run_cli(ROOT / "examples" / "negative.json")
+        self.assertEqual(run.returncode, 1, run.stdout + run.stderr)
+
+    def test_json_exponent_overflow_rejected(self):
+        with tempfile.TemporaryDirectory() as folder:
+            source = Path(folder) / "overflow.json"
+            source.write_text('{"value": 1e400}')
+            self.assertEqual(self.run_cli(source).returncode, 2)
+
+    def test_json_nan_rejected(self):
+        with tempfile.TemporaryDirectory() as folder:
+            source = Path(folder) / "nan.json"
+            source.write_text('{"value": NaN}')
+            self.assertEqual(self.run_cli(source).returncode, 2)
+
     def test_original_fixture_passes(self):
         self.assertTrue(evaluate(self.fixture)["passed"])
 

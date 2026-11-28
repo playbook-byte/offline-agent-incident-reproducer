@@ -1,0 +1,28 @@
+# Agent instructions
+
+## Repository scope
+
+Offline Agent Incident Reproducer is a Python 3.10+ package. Read README.md and the current source profile before editing. Maintain the source and installed CLI behavior together. Runtime dependencies are currently standard-library only.
+
+## Entry points and layout
+
+- `src/offline_agent_incident/core.py` implements the supported local evaluator.
+- `src/offline_agent_incident/cli.py` owns strict JSON, file output and exit codes.
+- `examples/` contains original public synthetic fixtures and observed expected output.
+- `tests/test_regression.py` covers domain failures and the normal CLI.
+- `docs/images/` contains the original README visual.
+- `pyproject.toml` and `setup.cfg` define packaging and the console command.
+
+## Verification
+
+Run `PYTHONPATH=src python3 -m unittest discover -s tests -v` and the sample CLI. Verify the negative fixture’s documented exit code. For package changes, build a wheel, install it in a temporary virtual environment, and exercise the installed command from outside the checkout.
+
+Preserve exit codes 0 for passed evaluation, 1 for completed evaluation failure and 2 for malformed input or I/O failure. Keep output replacement atomic and preserve existing output on input errors. JSON duplicate keys, NaN, Infinity and exponent overflow are invalid.
+
+## Claims and source provenance
+
+Describe only supported profiles and observed results. Preserve exact versions and fixture provenance when adding adapters. Keep recorded-fixture and live-provider evidence distinguishable. External APIs require explicit selected access and budget. Author original fixtures or record compatible licenses and attribution for reused material.
+
+## Privacy and publication
+
+Keep `.planning/`, `reports/`, credentials, personal traces and generated local state ignored. Use original synthetic inputs for public examples. The root README, AGENTS, contribution and security instructions are intentionally tracked Markdown. Inspect the staged file list before a commit or push and retain unrelated user edits.

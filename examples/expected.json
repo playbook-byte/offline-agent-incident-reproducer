@@ -1,0 +1,11 @@
+{
+  "expected_failure": "timeout",
+  "external_effects": 0,
+  "observed_failure": "timeout",
+  "passed": true,
+  "profile": "recorded-outcome-replay-v1",
+  "replayed_step_ids": [
+    "retrieve",
+    "tool"
+  ]
+}

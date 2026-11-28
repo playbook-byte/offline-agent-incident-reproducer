@@ -2,6 +2,7 @@
 .planning/
 *.md
 !README.md
+!AGENTS.md
 !CONTRIBUTING.md
 !SECURITY.md
 # Local credentials and runtime/build output
