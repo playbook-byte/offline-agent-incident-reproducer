@@ -1,0 +1,20 @@
+# Private design, architecture, decisions, task lists, plans and local receipts
+.planning/
+*.md
+!README.md
+!CONTRIBUTING.md
+!SECURITY.md
+# Local credentials and runtime/build output
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+reports/
+.coverage
+.pytest_cache/
+.DS_Store
