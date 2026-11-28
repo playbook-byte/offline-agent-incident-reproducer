@@ -29,13 +29,13 @@ class RegressionTests(unittest.TestCase):
     def test_json_exponent_overflow_rejected(self):
         with tempfile.TemporaryDirectory() as folder:
             source = Path(folder) / "overflow.json"
-            source.write_text('{"value": 1e400}')
+            source.write_text(json.dumps(self.fixture)[:-1] + ', "extra": 1e400}')
             self.assertEqual(self.run_cli(source).returncode, 2)
 
     def test_json_nan_rejected(self):
         with tempfile.TemporaryDirectory() as folder:
             source = Path(folder) / "nan.json"
-            source.write_text('{"value": NaN}')
+            source.write_text(json.dumps(self.fixture)[:-1] + ', "extra": NaN}')
             self.assertEqual(self.run_cli(source).returncode, 2)
 
     def test_original_fixture_passes(self):
