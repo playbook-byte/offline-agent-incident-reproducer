@@ -26,3 +26,13 @@ Describe only supported profiles and observed results. Preserve exact versions a
 ## Privacy and publication
 
 Keep `.planning/`, `reports/`, credentials, personal traces and generated local state ignored. Use original synthetic inputs for public examples. The root README, AGENTS, contribution and security instructions are intentionally tracked Markdown. Inspect the staged file list before a commit or push and retain unrelated user edits.
+
+## Day 2 quality requirements
+
+Use the pinned Ruff formatter and linter in requirements-dev.txt. Run both
+`python -m ruff format --check .` and `python -m ruff check .`, followed by unittest,
+source examples and the installed wheel CLI. Public source functions and types
+should explain the supported profile and security invariants in docstrings.
+Version 2 dispatch is explicit; preserve unversioned Day 1 compatibility.
+Input JSON is limited to 2 MiB and malformed/over-deep inputs retain exit code 2.
+Keep live integrations out of offline profiles. Do not publish .planning or local receipts.

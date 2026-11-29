@@ -1,0 +1,35 @@
+{
+  "expected_failure": "timeout",
+  "external_effects": 0,
+  "final_state_sha256": "a111194f15c0c92c84d364455f95849950c02dda0a88c9a892dc8143652d8a78",
+  "initial_state_sha256": "3a2452dbd63e183e802d62272f35f356335b715039816870fed6ed802c3408f7",
+  "initial_state_valid": true,
+  "inputs": [
+    {
+      "bytes": 42,
+      "id": "request",
+      "integrity_valid": true,
+      "sha256": "83121bdbbe7b33c32eb37ffc5cc6390893d768e51fd7bd2cb3e59bd73b11a781"
+    }
+  ],
+  "inputs_valid": true,
+  "manifest_sha256": "c730f8a5ca510a27026e9930341ce991d39c9d69c86e87466d48a3397aff11f9",
+  "observed_failure": "timeout",
+  "passed": true,
+  "profile": "incident-bundle-replay-v2",
+  "replayed_steps": [
+    {
+      "id": "retrieve",
+      "outcome": "ok",
+      "state_sha256": "e0301cd9d0766d36abe1d7291df52245f72e3e14f00f684d1bfac9c3c927902b",
+      "stub": "retrieve-recorded"
+    },
+    {
+      "id": "tool",
+      "outcome": "timeout",
+      "state_sha256": "a111194f15c0c92c84d364455f95849950c02dda0a88c9a892dc8143652d8a78",
+      "stub": "tool-recorded"
+    }
+  ],
+  "stub_registry_sha256": "608417cf0b947a0087cafc6a2c770c80110271ef7cf7ba2a96095d12683e66a7"
+}

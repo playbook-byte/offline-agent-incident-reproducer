@@ -1,4 +1,4 @@
-name: Local fixture checks
+name: Offline quality and fixture checks
 on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
@@ -13,12 +13,19 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
+      - name: Install pinned development checks
+        run: python -m pip install -r requirements-dev.txt
+      - name: Check formatting and lint
+        run: |
+          python -m ruff format --check .
+          python -m ruff check .
       - name: Run regression suite and supported example
         env:
           PYTHONPATH: src
         run: |
           python -m unittest discover -s tests -v
           python -m offline_agent_incident --input examples/sample.json
+          python -m offline_agent_incident --input examples/day2.json
       - name: Verify installed command
         run: |
           python -m pip install .

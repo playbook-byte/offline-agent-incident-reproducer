@@ -1,11 +1,12 @@
-from copy import deepcopy
 import json
 import os
-from pathlib import Path
 import subprocess
 import sys
 import tempfile
 import unittest
+from copy import deepcopy
+from pathlib import Path
+
 from offline_agent_incident.core import evaluate
 
 ROOT = Path(__file__).resolve().parents[1]

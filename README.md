@@ -6,7 +6,7 @@ Replay a recorded failure category through a deterministic local workflow.
 
 ## What works today
 
-Deterministic recorded-outcome replay, first-failure oracle, offline CLI and redacted metadata report.
+Versioned filesystem bundles, verified input/state hashes and a deterministic outcome/state-patch stub registry. The original inline outcome profile remains supported.
 
 This development checkpoint provides a local input-to-report workflow, original fixtures, positive and negative regressions, package installation and CI. Python 3.10+ is required. The runtime uses the Python standard library.
 
@@ -115,7 +115,7 @@ The CI matrix runs Python 3.10 and 3.12, the regression suite, source example an
 
 ## Supported scope and next milestones
 
-Replay compares declared recorded outcomes. Full agent-runtime execution, tool execution, minimization and export adapters are future milestones.
+Version 2 verifies declared input hashes and lengths, verifies initial state, then replays only the selected bundle’s fixed JSON stubs. Full agent-runtime execution, tool execution, minimization and export adapters remain future work.
 
 | Milestone | Declared scope |
 | --- | --- |
@@ -125,7 +125,7 @@ Replay compares declared recorded outcomes. Full agent-runtime execution, tool e
 | Day 4 | Twenty original failed runs with malformed, missing, reordered and sensitive-content cases. Measure reproduction and bundle-size reduction. |
 | Day 5 | Fresh-install bundle export/replay walkthrough, redaction report, minimized example corpus and release candidate. |
 
-The later rows describe planned work. Keep measured compatibility, security and performance tied to the exact code and fixtures used.
+Day 1 and Day 2 are implemented local workflows; Day 3 onward remains planned. Keep measured compatibility, security and performance tied to the exact code and fixtures used.
 
 ## Contributing and security
 
@@ -142,3 +142,50 @@ The entry source, examples and diagram were newly authored for this project. The
 ## License
 
 Apache-2.0. See [LICENSE](LICENSE).
+
+## Day 2 versioned incident bundles
+
+```bash
+offline-agent-incident-reproducer --input examples/day2.json
+# An explicit artifact root is optional; by default it is the manifest directory.
+offline-agent-incident-reproducer --input examples/day2.json --root examples
+python -m pip install -r requirements-dev.txt
+python -m ruff format --check .
+python -m ruff check .
+PYTHONPATH=src python -m unittest discover -s tests -v
+```
+
+The version 2 manifest requires `schema_version`, `inputs`, `initial_state`,
+`initial_state_sha256`, `stubs`, `steps` and `expected_failure`. Input records
+require unique `id`, relative `path`, lowercase SHA-256 and exact UTF-8 byte
+length. At most sixteen input files of 64 KiB each are read. The root must be
+selected by the caller; the CLI defaults to the manifest's parent directory.
+
+The descriptor-based reader rejects parent traversal, absolute/Windows paths,
+empty/dot components, symlinks at every manifest-path component, hard links,
+directories, special files, invalid UTF-8 and excessive content. It reads at
+most limit+1 bytes even when a file grows. It requires POSIX no-follow and
+relative-descriptor support and explicitly refuses unsupported platforms.
+The caller-selected root and its ancestors must be trusted; this is not a
+sandbox against a hostile process changing regular-file content.
+
+Each stub is exactly `{id, outcome, state_patch}`. Supported outcomes are `ok`,
+`timeout`, `denied` and `invalid`; patches are finite JSON object updates. Steps
+reference registered stub IDs and stop at the first non-OK result. Unknown
+fields, duplicate IDs, missing stubs and executable command/plugin declarations
+are rejected. No stub imports code, invokes a shell, contacts a provider or
+produces external effects. The replay is a JSON state machine, not an agent runtime.
+
+The report records raw input-byte hashes, initial/final/per-step state hashes,
+the canonical manifest hash and stub-registry hash. Canonical metadata uses
+sorted keys, compact separators and UTF-8 with nonfinite numbers forbidden.
+State/fixture values and input paths are absent from reports; IDs, outcomes,
+lengths and hashes remain visible. Integrity mismatch returns a failed
+evaluation (exit 1) and skips replay. Invalid paths/schema/I/O return 2.
+The output cannot replace the manifest or an input artifact.
+
+The [original bundle](examples/day2.json) and
+[observed report](examples/day2.expected.json) reproduce a timeout after one
+successful retrieval and one deterministic tool stub. Tampering, wrong failure
+category, traversal, symlinks, content limits and state-hash changes are covered
+by regression tests. Signatures, trace importers and minimization are not implemented.
