@@ -125,7 +125,7 @@ Version 2 verifies declared input hashes and lengths, verifies initial state, th
 | Day 4 | Twenty original failed runs with malformed, missing, reordered and sensitive-content cases. Measure reproduction and bundle-size reduction. |
 | Day 5 | Fresh-install bundle export/replay walkthrough, redaction report, minimized example corpus and release candidate. |
 
-Day 1 and Day 2 are implemented local workflows; Day 3 onward remains planned. Keep measured compatibility, security and performance tied to the exact code and fixtures used.
+Days 1–3 are implemented within the pinned profiles documented below. Days 4–5 remain planned. Keep measured compatibility, security and performance tied to the exact code and fixtures used.
 
 ## Contributing and security
 
