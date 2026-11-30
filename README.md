@@ -189,3 +189,7 @@ The [original bundle](examples/day2.json) and
 successful retrieval and one deterministic tool stub. Tampering, wrong failure
 category, traversal, symlinks, content limits and state-hash changes are covered
 by regression tests. Signatures, trace importers and minimization are not implemented.
+
+## Day 3 — imported incidents and failure-preserving minimization
+
+Run `offline-agent-incident-reproducer --input examples/day3.json` or `examples/day3-mcp.json`. [Import profiles, stub pinning and deletion-1-minimal semantics](docs/adapter-profiles.md) describe what reproduction establishes and its causal-model limits.

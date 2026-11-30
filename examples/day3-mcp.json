@@ -1,0 +1,146 @@
+{
+  "schema_version": 2,
+  "inputs": [
+    {
+      "id": "request",
+      "path": "inputs/request.json",
+      "sha256": "83121bdbbe7b33c32eb37ffc5cc6390893d768e51fd7bd2cb3e59bd73b11a781",
+      "bytes": 42
+    }
+  ],
+  "initial_state": {
+    "attempt": 0
+  },
+  "initial_state_sha256": "3a2452dbd63e183e802d62272f35f356335b715039816870fed6ed802c3408f7",
+  "adapter_profile": "recorded-incident-import-v1",
+  "trace_profile": "mcp-tool-pairs-2025-06-18-v1",
+  "events": [
+    {
+      "id": "noise",
+      "requires": [],
+      "requires_state": {},
+      "state_patch": {
+        "unrelated": true
+      },
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 0,
+        "method": "tools/call",
+        "params": {
+          "name": "synthetic_tool",
+          "arguments": {}
+        }
+      },
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 0,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "synthetic result"
+            }
+          ],
+          "isError": false
+        }
+      }
+    },
+    {
+      "id": "prepare",
+      "requires": [],
+      "requires_state": {
+        "attempt": 0
+      },
+      "state_patch": {
+        "ready": true
+      },
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "tools/call",
+        "params": {
+          "name": "synthetic_tool",
+          "arguments": {}
+        }
+      },
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "synthetic result"
+            }
+          ],
+          "isError": false
+        }
+      }
+    },
+    {
+      "id": "fail",
+      "requires": [
+        "prepare"
+      ],
+      "requires_state": {
+        "ready": true
+      },
+      "state_patch": {
+        "attempt": 1
+      },
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 2,
+        "method": "tools/call",
+        "params": {
+          "name": "synthetic_tool",
+          "arguments": {}
+        }
+      },
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 2,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "synthetic result"
+            }
+          ],
+          "isError": true
+        }
+      }
+    },
+    {
+      "id": "unreachable",
+      "requires": [],
+      "requires_state": {},
+      "state_patch": {},
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 3,
+        "method": "tools/call",
+        "params": {
+          "name": "synthetic_tool",
+          "arguments": {}
+        }
+      },
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 3,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "synthetic result"
+            }
+          ],
+          "isError": false
+        }
+      }
+    }
+  ],
+  "expected_failure": "invalid",
+  "minimize": true,
+  "stub_registry_sha256": "b06ab2bc306e3762377bf15258f841d091b3f6079a9cf5acd4bb3a8b1c2e2215"
+}

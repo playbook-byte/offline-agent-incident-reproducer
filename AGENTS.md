@@ -36,3 +36,7 @@ should explain the supported profile and security invariants in docstrings.
 Version 2 dispatch is explicit; preserve unversioned Day 1 compatibility.
 Input JSON is limited to 2 MiB and malformed/over-deep inputs retain exit code 2.
 Keep live integrations out of offline profiles. Do not publish .planning or local receipts.
+
+## Day 3 import invariants
+
+Validate artifact/state/stub identity before replay. Minimized runs must retain failing event identity/category and satisfy typed guards/dependencies. Never equate recorded reproduction with live remediation. Unsupported event content prevents replay; do not publish payload values in receipts.

@@ -1,0 +1,56 @@
+{
+  "deletion_one_minimal": true,
+  "external_effects": 0,
+  "initial_state_sha256": "3a2452dbd63e183e802d62272f35f356335b715039816870fed6ed802c3408f7",
+  "initial_state_valid": true,
+  "inputs": [
+    {
+      "bytes": 42,
+      "id": "request",
+      "integrity_valid": true,
+      "sha256": "83121bdbbe7b33c32eb37ffc5cc6390893d768e51fd7bd2cb3e59bd73b11a781"
+    }
+  ],
+  "inputs_valid": true,
+  "manifest_sha256": "cc86b9d4bb4183f9faeeba9288e25a8ae7d099762b6b4a518dfbeab65528d37d",
+  "minimization_attempts": 6,
+  "minimized_event_ids": [
+    "prepare",
+    "fail"
+  ],
+  "minimized_events": 2,
+  "minimized_replay": {
+    "blocked": null,
+    "failure": {
+      "id": "fail",
+      "outcome": "invalid"
+    },
+    "replayed": [
+      "prepare",
+      "fail"
+    ],
+    "state_sha256": "b7f1faed732ac1279013a76f3f449bd55eda9a172acc28cabc02c13ac0fc9d8a"
+  },
+  "minimized_stub_sha256": "79e6607fa2ad3794595cf5d2aeac56a84ee51a708aa3a0cd0ab83b049fc94268",
+  "original_replay": {
+    "blocked": null,
+    "failure": {
+      "id": "fail",
+      "outcome": "invalid"
+    },
+    "replayed": [
+      "noise",
+      "prepare",
+      "fail"
+    ],
+    "state_sha256": "3353b2abb503140e34e66a55718882e8e3ccfe790d019b488071d62c7384cbac"
+  },
+  "passed": true,
+  "profile": "recorded-incident-import-v1",
+  "source_events": 4,
+  "source_sha256": "e59a7d6deacc28ed47e8fb45164c3b21391dfb5250ca44c53af89b52d7b058b8",
+  "stub_pin_valid": true,
+  "stub_registry_sha256": "b06ab2bc306e3762377bf15258f841d091b3f6079a9cf5acd4bb3a8b1c2e2215",
+  "trace_profile": "mcp-tool-pairs-2025-06-18-v1",
+  "unsupported_fields": []
+}

@@ -44,6 +44,12 @@ def evaluate_legacy(payload):
 
 def evaluate(payload: dict, *, root=None) -> dict:
     """Dispatch v2 bundles; their input root must be explicitly selected."""
+    if "adapter_profile" in payload:
+        from .importers import evaluate_import
+
+        if root is None:
+            raise ValueError("a selected artifact root is required")
+        return evaluate_import(payload, root)
     if "schema_version" in payload:
         from .replay import evaluate_bundle
 

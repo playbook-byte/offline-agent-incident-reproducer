@@ -19,3 +19,5 @@ reports/
 .coverage
 .pytest_cache/
 .DS_Store
+
+!docs/adapter-profiles.md
