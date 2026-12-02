@@ -88,7 +88,7 @@
   },
   "false_accepts": 0,
   "false_rejects": 0,
-  "fixture_provenance": "original-labelled-synthetic",
+  "fixture_provenance": "caller-supplied-labelled-corpus",
   "live_provider_requests": 0,
   "matched_cases": 20,
   "minimization_receipts": [

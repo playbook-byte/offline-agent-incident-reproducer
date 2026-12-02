@@ -88,13 +88,13 @@
   },
   "false_accepts": 0,
   "false_rejects": 0,
-  "fixture_provenance": "original-labelled-synthetic",
+  "fixture_provenance": "caller-supplied-labelled-corpus",
   "latency_ns": {
-    "max": 3683085,
+    "max": 3744314,
     "measurement": "single process per-case evaluator wall time; includes selected local file I/O",
-    "min": 282514,
-    "p50": 1200334,
-    "p95": 2835709,
+    "min": 197589,
+    "p50": 1278001,
+    "p95": 3602709,
     "samples": 20
   },
   "live_provider_requests": 0,
@@ -218,7 +218,7 @@
     {
       "category": "reproducible_failure",
       "checks_passed": true,
-      "elapsed_ns": 3683085,
+      "elapsed_ns": 3744314,
       "error_category": null,
       "expected_status": "pass",
       "id": "incident-01",
@@ -230,7 +230,7 @@
     {
       "category": "reproducible_failure",
       "checks_passed": true,
-      "elapsed_ns": 1297824,
+      "elapsed_ns": 1606824,
       "error_category": null,
       "expected_status": "pass",
       "id": "incident-02",
@@ -242,7 +242,7 @@
     {
       "category": "reproducible_failure",
       "checks_passed": true,
-      "elapsed_ns": 1200334,
+      "elapsed_ns": 1455546,
       "error_category": null,
       "expected_status": "pass",
       "id": "incident-03",
@@ -254,7 +254,7 @@
     {
       "category": "long_noise_prefix",
       "checks_passed": true,
-      "elapsed_ns": 2835709,
+      "elapsed_ns": 3602709,
       "error_category": null,
       "expected_status": "pass",
       "id": "incident-04",
@@ -266,7 +266,7 @@
     {
       "category": "state_guard_dependency",
       "checks_passed": true,
-      "elapsed_ns": 1330468,
+      "elapsed_ns": 1278001,
       "error_category": null,
       "expected_status": "pass",
       "id": "incident-05",
@@ -278,7 +278,7 @@
     {
       "category": "explicit_dependency_kept",
       "checks_passed": true,
-      "elapsed_ns": 1201991,
+      "elapsed_ns": 1489318,
       "error_category": null,
       "expected_status": "pass",
       "id": "incident-06",
@@ -290,7 +290,7 @@
     {
       "category": "mcp_recorded_failure",
       "checks_passed": true,
-      "elapsed_ns": 1533555,
+      "elapsed_ns": 2706924,
       "error_category": null,
       "expected_status": "pass",
       "id": "incident-07",
@@ -302,7 +302,7 @@
     {
       "category": "sensitive_payload_omitted",
       "checks_passed": true,
-      "elapsed_ns": 1475712,
+      "elapsed_ns": 1789497,
       "error_category": null,
       "expected_status": "pass",
       "id": "incident-08",
@@ -314,7 +314,7 @@
     {
       "category": "multi_guard_failure",
       "checks_passed": true,
-      "elapsed_ns": 1279816,
+      "elapsed_ns": 1546561,
       "error_category": null,
       "expected_status": "pass",
       "id": "incident-09",
@@ -326,7 +326,7 @@
     {
       "category": "unreachable_tail",
       "checks_passed": true,
-      "elapsed_ns": 1791778,
+      "elapsed_ns": 2191150,
       "error_category": null,
       "expected_status": "pass",
       "id": "incident-10",
@@ -338,7 +338,7 @@
     {
       "category": "artifact_tamper",
       "checks_passed": true,
-      "elapsed_ns": 784627,
+      "elapsed_ns": 1561267,
       "error_category": null,
       "expected_status": "fail",
       "id": "incident-11",
@@ -350,7 +350,7 @@
     {
       "category": "stub_tamper",
       "checks_passed": true,
-      "elapsed_ns": 754755,
+      "elapsed_ns": 916870,
       "error_category": null,
       "expected_status": "fail",
       "id": "incident-12",
@@ -362,7 +362,7 @@
     {
       "category": "state_tamper",
       "checks_passed": true,
-      "elapsed_ns": 1072775,
+      "elapsed_ns": 705831,
       "error_category": null,
       "expected_status": "fail",
       "id": "incident-13",
@@ -374,7 +374,7 @@
     {
       "category": "reordered_dependency",
       "checks_passed": true,
-      "elapsed_ns": 423965,
+      "elapsed_ns": 231559,
       "error_category": "graph_invalid",
       "expected_status": "invalid",
       "id": "incident-14",
@@ -386,7 +386,7 @@
     {
       "category": "missing_dependency",
       "checks_passed": true,
-      "elapsed_ns": 324908,
+      "elapsed_ns": 255651,
       "error_category": "graph_invalid",
       "expected_status": "invalid",
       "id": "incident-15",
@@ -398,7 +398,7 @@
     {
       "category": "missing_input_file",
       "checks_passed": true,
-      "elapsed_ns": 519226,
+      "elapsed_ns": 719068,
       "error_category": "missing_file",
       "expected_status": "invalid",
       "id": "incident-16",
@@ -410,7 +410,7 @@
     {
       "category": "unsupported_event",
       "checks_passed": true,
-      "elapsed_ns": 715471,
+      "elapsed_ns": 800440,
       "error_category": null,
       "expected_status": "fail",
       "id": "incident-17",
@@ -422,7 +422,7 @@
     {
       "category": "duplicate_event",
       "checks_passed": true,
-      "elapsed_ns": 282514,
+      "elapsed_ns": 197589,
       "error_category": "duplicate_identity",
       "expected_status": "invalid",
       "id": "incident-18",
@@ -434,7 +434,7 @@
     {
       "category": "typed_guard_negative",
       "checks_passed": true,
-      "elapsed_ns": 1269436,
+      "elapsed_ns": 788089,
       "error_category": null,
       "expected_status": "fail",
       "id": "incident-19",
@@ -446,7 +446,7 @@
     {
       "category": "mcp_pair_identity",
       "checks_passed": true,
-      "elapsed_ns": 886340,
+      "elapsed_ns": 519487,
       "error_category": "input_validation",
       "expected_status": "invalid",
       "id": "incident-20",

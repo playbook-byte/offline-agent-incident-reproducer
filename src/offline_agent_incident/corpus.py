@@ -272,7 +272,7 @@ def evaluate_corpus(payload, evaluate_one, *, measure_latency=False):
         "by_category": by_category,
         "results": results,
         "corpus_sha256": fingerprint(payload),
-        "fixture_provenance": "original-labelled-synthetic",
+        "fixture_provenance": "caller-supplied-labelled-corpus",
         "live_provider_requests": 0,
     }
     add_metrics(result, observations)
