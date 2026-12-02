@@ -44,6 +44,10 @@ def evaluate_legacy(payload):
 
 def evaluate(payload: dict, *, root=None) -> dict:
     """Dispatch v2 bundles; their input root must be explicitly selected."""
+    if "corpus_profile" in payload:
+        from .corpus import evaluate_corpus
+
+        return evaluate_corpus(payload, lambda value: evaluate(value, root=root))
     if "adapter_profile" in payload:
         from .importers import evaluate_import
 

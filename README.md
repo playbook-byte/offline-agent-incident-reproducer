@@ -125,7 +125,7 @@ Version 2 verifies declared input hashes and lengths, verifies initial state, th
 | Day 4 | Twenty original failed runs with malformed, missing, reordered and sensitive-content cases. Measure reproduction and bundle-size reduction. |
 | Day 5 | Fresh-install bundle export/replay walkthrough, redaction report, minimized example corpus and release candidate. |
 
-Days 1–3 are implemented within the pinned profiles documented below. Days 4–5 remain planned. Keep measured compatibility, security and performance tied to the exact code and fixtures used.
+Days 1–4 are implemented within the pinned profiles documented below. Day 5 release work remains planned. Keep measured compatibility, security and performance tied to the exact code and fixtures used.
 
 ## Contributing and security
 
@@ -193,3 +193,9 @@ by regression tests. Signatures, trace importers and minimization are not implem
 ## Day 3 — imported incidents and failure-preserving minimization
 
 Run `offline-agent-incident-reproducer --input examples/day3.json` or `examples/day3-mcp.json`. [Import profiles, stub pinning and deletion-1-minimal semantics](docs/adapter-profiles.md) describe what reproduction establishes and its causal-model limits.
+
+## Day 4 — labelled corpus and measured results
+
+Run `offline-agent-incident-reproducer --input examples/day4.json` for the deterministic corpus report. 20 labelled suite cases matched their status and report checks in the observed run. Read [method, baseline, denominators and limitations](docs/day4-benchmarks.md), [sanitized corpus](examples/day4.json), [deterministic expected report](examples/day4.expected.json) and [measured local results](benchmarks/day4-results.json).
+
+`PYTHONPATH=src python tools/run_benchmark.py --timing` reproduces descriptive per-case latency. A corpus pass includes correctly rejected negative/invalid cases; it does not mean every underlying operation succeeded. Inputs are original synthetic fixtures. No live-provider probes or production-performance claims are included.

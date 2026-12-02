@@ -33,3 +33,11 @@ jobs:
           python -m pip install .
           cd "${{ runner.temp }}"
           offline-agent-incident-reproducer --input "${{ github.workspace }}/examples/sample.json"
+
+      - name: Reproduce Day 4 corpus and deterministic report
+        env:
+          PYTHONPATH: src
+        run: |
+          python -m offline_agent_incident --input examples/day4.json > "$RUNNER_TEMP/day4.json"
+          python tools/run_benchmark.py --input examples/day4.json > "$RUNNER_TEMP/day4-tool.json"
+          python -c "import json, os; from pathlib import Path; expected=json.loads(Path('examples/day4.expected.json').read_text()); assert expected==json.loads((Path(os.environ['RUNNER_TEMP'])/'day4.json').read_text()); assert expected==json.loads((Path(os.environ['RUNNER_TEMP'])/'day4-tool.json').read_text())"

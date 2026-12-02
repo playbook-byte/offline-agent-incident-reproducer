@@ -1,0 +1,460 @@
+{
+  "aggregate_bundle_json_bytes": {
+    "after": 7999,
+    "before": 10976,
+    "measurement": "canonical JSON envelope bytes; referenced external file bytes unchanged and excluded",
+    "reduction": 0.27122813411078717
+  },
+  "by_category": {
+    "artifact_tamper": {
+      "cases": 1,
+      "matched": 1
+    },
+    "duplicate_event": {
+      "cases": 1,
+      "matched": 1
+    },
+    "explicit_dependency_kept": {
+      "cases": 1,
+      "matched": 1
+    },
+    "long_noise_prefix": {
+      "cases": 1,
+      "matched": 1
+    },
+    "mcp_pair_identity": {
+      "cases": 1,
+      "matched": 1
+    },
+    "mcp_recorded_failure": {
+      "cases": 1,
+      "matched": 1
+    },
+    "missing_dependency": {
+      "cases": 1,
+      "matched": 1
+    },
+    "missing_input_file": {
+      "cases": 1,
+      "matched": 1
+    },
+    "multi_guard_failure": {
+      "cases": 1,
+      "matched": 1
+    },
+    "reordered_dependency": {
+      "cases": 1,
+      "matched": 1
+    },
+    "reproducible_failure": {
+      "cases": 3,
+      "matched": 3
+    },
+    "sensitive_payload_omitted": {
+      "cases": 1,
+      "matched": 1
+    },
+    "state_guard_dependency": {
+      "cases": 1,
+      "matched": 1
+    },
+    "state_tamper": {
+      "cases": 1,
+      "matched": 1
+    },
+    "stub_tamper": {
+      "cases": 1,
+      "matched": 1
+    },
+    "typed_guard_negative": {
+      "cases": 1,
+      "matched": 1
+    },
+    "unreachable_tail": {
+      "cases": 1,
+      "matched": 1
+    },
+    "unsupported_event": {
+      "cases": 1,
+      "matched": 1
+    }
+  },
+  "cases": 20,
+  "corpus_sha256": "52c8cdf10634be20a4fdabdd013ad2dc4dc13029a47a2b638047132c55f4b6a2",
+  "expected_status_counts": {
+    "fail": 5,
+    "invalid": 5,
+    "pass": 10
+  },
+  "false_accepts": 0,
+  "false_rejects": 0,
+  "fixture_provenance": "original-labelled-synthetic",
+  "latency_ns": {
+    "max": 3683085,
+    "measurement": "single process per-case evaluator wall time; includes selected local file I/O",
+    "min": 282514,
+    "p50": 1200334,
+    "p95": 2835709,
+    "samples": 20
+  },
+  "live_provider_requests": 0,
+  "matched_cases": 20,
+  "measurement_environment": {
+    "implementation": "CPython",
+    "platform": "linux",
+    "python": "3.10.12"
+  },
+  "minimization_receipts": [
+    {
+      "bundle_json_byte_reduction": 0.2110286320254507,
+      "failure_signature_preserved": true,
+      "id": "incident-01",
+      "minimized_bundle_json_bytes": 744,
+      "retained_events": 2,
+      "source_bundle_json_bytes": 943,
+      "source_events": 4
+    },
+    {
+      "bundle_json_byte_reduction": 0.21147715196599362,
+      "failure_signature_preserved": true,
+      "id": "incident-02",
+      "minimized_bundle_json_bytes": 742,
+      "retained_events": 2,
+      "source_bundle_json_bytes": 941,
+      "source_events": 4
+    },
+    {
+      "bundle_json_byte_reduction": 0.2110286320254507,
+      "failure_signature_preserved": true,
+      "id": "incident-03",
+      "minimized_bundle_json_bytes": 744,
+      "retained_events": 2,
+      "source_bundle_json_bytes": 943,
+      "source_events": 4
+    },
+    {
+      "bundle_json_byte_reduction": 0.5415896487985212,
+      "failure_signature_preserved": true,
+      "id": "incident-04",
+      "minimized_bundle_json_bytes": 744,
+      "retained_events": 2,
+      "source_bundle_json_bytes": 1623,
+      "source_events": 11
+    },
+    {
+      "bundle_json_byte_reduction": 0.20021762785636563,
+      "failure_signature_preserved": true,
+      "id": "incident-05",
+      "minimized_bundle_json_bytes": 735,
+      "retained_events": 2,
+      "source_bundle_json_bytes": 919,
+      "source_events": 4
+    },
+    {
+      "bundle_json_byte_reduction": 0.09304812834224599,
+      "failure_signature_preserved": true,
+      "id": "incident-06",
+      "minimized_bundle_json_bytes": 848,
+      "retained_events": 3,
+      "source_bundle_json_bytes": 935,
+      "source_events": 4
+    },
+    {
+      "bundle_json_byte_reduction": 0.3416572077185017,
+      "failure_signature_preserved": true,
+      "id": "incident-07",
+      "minimized_bundle_json_bytes": 1160,
+      "retained_events": 2,
+      "source_bundle_json_bytes": 1762,
+      "source_events": 4
+    },
+    {
+      "bundle_json_byte_reduction": 0.2172172172172172,
+      "failure_signature_preserved": true,
+      "id": "incident-08",
+      "minimized_bundle_json_bytes": 782,
+      "retained_events": 2,
+      "source_bundle_json_bytes": 999,
+      "source_events": 4
+    },
+    {
+      "bundle_json_byte_reduction": 0.19574468085106383,
+      "failure_signature_preserved": true,
+      "id": "incident-09",
+      "minimized_bundle_json_bytes": 756,
+      "retained_events": 2,
+      "source_bundle_json_bytes": 940,
+      "source_events": 4
+    },
+    {
+      "bundle_json_byte_reduction": 0.23377960865087538,
+      "failure_signature_preserved": true,
+      "id": "incident-10",
+      "minimized_bundle_json_bytes": 744,
+      "retained_events": 2,
+      "source_bundle_json_bytes": 971,
+      "source_events": 4
+    }
+  ],
+  "mismatched_cases": 0,
+  "no_minimization_baseline": {
+    "json_byte_reduction": 0,
+    "retained_events": 47
+  },
+  "observed_status_counts": {
+    "fail": 5,
+    "invalid": 5,
+    "pass": 10
+  },
+  "passed": true,
+  "profile": "day4-labelled-corpus-v1",
+  "reproduction": {
+    "eligible_recordings": 10,
+    "excluded_cases": "intentionally malformed, tampered or non-reproducing negative controls",
+    "rate": 1.0,
+    "reproduced": 10
+  },
+  "results": [
+    {
+      "category": "reproducible_failure",
+      "checks_passed": true,
+      "elapsed_ns": 3683085,
+      "error_category": null,
+      "expected_status": "pass",
+      "id": "incident-01",
+      "input_sha256": "853e32cf2bce4f731e4b631ffddfb228593cff07005eab9292813b10fa76323a",
+      "matched": true,
+      "observed_status": "pass",
+      "report_checks": 2
+    },
+    {
+      "category": "reproducible_failure",
+      "checks_passed": true,
+      "elapsed_ns": 1297824,
+      "error_category": null,
+      "expected_status": "pass",
+      "id": "incident-02",
+      "input_sha256": "956431b6be10da0ab2d4d11938e8b32317e5797c75ec30f282be72fdd0271012",
+      "matched": true,
+      "observed_status": "pass",
+      "report_checks": 2
+    },
+    {
+      "category": "reproducible_failure",
+      "checks_passed": true,
+      "elapsed_ns": 1200334,
+      "error_category": null,
+      "expected_status": "pass",
+      "id": "incident-03",
+      "input_sha256": "2b689a1f62ec51b86116ad176c2fd20863e68e39322ada449e599b244287470f",
+      "matched": true,
+      "observed_status": "pass",
+      "report_checks": 2
+    },
+    {
+      "category": "long_noise_prefix",
+      "checks_passed": true,
+      "elapsed_ns": 2835709,
+      "error_category": null,
+      "expected_status": "pass",
+      "id": "incident-04",
+      "input_sha256": "3a7fe7419b0c354c3a197d11ceac2faceb061554fa358feb9fa14f285b20fdae",
+      "matched": true,
+      "observed_status": "pass",
+      "report_checks": 0
+    },
+    {
+      "category": "state_guard_dependency",
+      "checks_passed": true,
+      "elapsed_ns": 1330468,
+      "error_category": null,
+      "expected_status": "pass",
+      "id": "incident-05",
+      "input_sha256": "5116ff67dc60e9cf9ebcf0933bb75cbb6ed0743fac2dbda466ddf08ca7a1aaf7",
+      "matched": true,
+      "observed_status": "pass",
+      "report_checks": 0
+    },
+    {
+      "category": "explicit_dependency_kept",
+      "checks_passed": true,
+      "elapsed_ns": 1201991,
+      "error_category": null,
+      "expected_status": "pass",
+      "id": "incident-06",
+      "input_sha256": "28ad19f719f6a8fbe351f816f3e60ae6295541a08acf4d8ba7c70c7b1ae39d4e",
+      "matched": true,
+      "observed_status": "pass",
+      "report_checks": 1
+    },
+    {
+      "category": "mcp_recorded_failure",
+      "checks_passed": true,
+      "elapsed_ns": 1533555,
+      "error_category": null,
+      "expected_status": "pass",
+      "id": "incident-07",
+      "input_sha256": "f362d301ce80197175ffcd59d5f23e59fff2dba1524db55f042f1840ae121096",
+      "matched": true,
+      "observed_status": "pass",
+      "report_checks": 0
+    },
+    {
+      "category": "sensitive_payload_omitted",
+      "checks_passed": true,
+      "elapsed_ns": 1475712,
+      "error_category": null,
+      "expected_status": "pass",
+      "id": "incident-08",
+      "input_sha256": "9783033f6917352db803b31ee5f29b7f212eee190bfc8cfe81750e42892980ce",
+      "matched": true,
+      "observed_status": "pass",
+      "report_checks": 0
+    },
+    {
+      "category": "multi_guard_failure",
+      "checks_passed": true,
+      "elapsed_ns": 1279816,
+      "error_category": null,
+      "expected_status": "pass",
+      "id": "incident-09",
+      "input_sha256": "5eaf7d9450792a98ef960b9d77d1c4311263ed19c3635a3b873393b181143aae",
+      "matched": true,
+      "observed_status": "pass",
+      "report_checks": 0
+    },
+    {
+      "category": "unreachable_tail",
+      "checks_passed": true,
+      "elapsed_ns": 1791778,
+      "error_category": null,
+      "expected_status": "pass",
+      "id": "incident-10",
+      "input_sha256": "440c9fa06fb11d5acffd4ef2d922d25fe3f0fc2d3bd3e371597a59fa945c4174",
+      "matched": true,
+      "observed_status": "pass",
+      "report_checks": 0
+    },
+    {
+      "category": "artifact_tamper",
+      "checks_passed": true,
+      "elapsed_ns": 784627,
+      "error_category": null,
+      "expected_status": "fail",
+      "id": "incident-11",
+      "input_sha256": "1823c2a095ccd95d4866fb3df1396facd36533a63620162f4de0de20413e72c5",
+      "matched": true,
+      "observed_status": "fail",
+      "report_checks": 1
+    },
+    {
+      "category": "stub_tamper",
+      "checks_passed": true,
+      "elapsed_ns": 754755,
+      "error_category": null,
+      "expected_status": "fail",
+      "id": "incident-12",
+      "input_sha256": "3c260763f8b49a47a78360de3c61d8378c18ea6e74101ead308e0652357c0e05",
+      "matched": true,
+      "observed_status": "fail",
+      "report_checks": 1
+    },
+    {
+      "category": "state_tamper",
+      "checks_passed": true,
+      "elapsed_ns": 1072775,
+      "error_category": null,
+      "expected_status": "fail",
+      "id": "incident-13",
+      "input_sha256": "fd1822870f9920bc57d16ff67f95674e03a60f982e3e925c9461d5bc67738674",
+      "matched": true,
+      "observed_status": "fail",
+      "report_checks": 1
+    },
+    {
+      "category": "reordered_dependency",
+      "checks_passed": true,
+      "elapsed_ns": 423965,
+      "error_category": "graph_invalid",
+      "expected_status": "invalid",
+      "id": "incident-14",
+      "input_sha256": "b5cf7f38dae61aa9958742e308c3b98fd8064a72356daed0896656ab0365178e",
+      "matched": true,
+      "observed_status": "invalid",
+      "report_checks": 0
+    },
+    {
+      "category": "missing_dependency",
+      "checks_passed": true,
+      "elapsed_ns": 324908,
+      "error_category": "graph_invalid",
+      "expected_status": "invalid",
+      "id": "incident-15",
+      "input_sha256": "2369d0aeacd5f3c585a352d71ded633e0adbeecee9a27139944b3b909774adde",
+      "matched": true,
+      "observed_status": "invalid",
+      "report_checks": 0
+    },
+    {
+      "category": "missing_input_file",
+      "checks_passed": true,
+      "elapsed_ns": 519226,
+      "error_category": "missing_file",
+      "expected_status": "invalid",
+      "id": "incident-16",
+      "input_sha256": "257621d00c4bf037191efdbedba9cdfda4ae9d24e87780d6ba1f5c66bea3ef20",
+      "matched": true,
+      "observed_status": "invalid",
+      "report_checks": 0
+    },
+    {
+      "category": "unsupported_event",
+      "checks_passed": true,
+      "elapsed_ns": 715471,
+      "error_category": null,
+      "expected_status": "fail",
+      "id": "incident-17",
+      "input_sha256": "114f23eb51f182805f6ea3348cc8456911de318996a8ec7b046f2300a9c5c83b",
+      "matched": true,
+      "observed_status": "fail",
+      "report_checks": 1
+    },
+    {
+      "category": "duplicate_event",
+      "checks_passed": true,
+      "elapsed_ns": 282514,
+      "error_category": "duplicate_identity",
+      "expected_status": "invalid",
+      "id": "incident-18",
+      "input_sha256": "f716789b715151d58bcba83d78da17a1f3bdc2000b1df1d0271c6fdf923faa8c",
+      "matched": true,
+      "observed_status": "invalid",
+      "report_checks": 0
+    },
+    {
+      "category": "typed_guard_negative",
+      "checks_passed": true,
+      "elapsed_ns": 1269436,
+      "error_category": null,
+      "expected_status": "fail",
+      "id": "incident-19",
+      "input_sha256": "82eeb00af9906defdae2dfbb4ae306d67ef30cceb36dc4af14117f1381f60486",
+      "matched": true,
+      "observed_status": "fail",
+      "report_checks": 1
+    },
+    {
+      "category": "mcp_pair_identity",
+      "checks_passed": true,
+      "elapsed_ns": 886340,
+      "error_category": "input_validation",
+      "expected_status": "invalid",
+      "id": "incident-20",
+      "input_sha256": "9e9280a2aa64e68c69dbb395a45f1ebf04c000c1911bcec950d18ea47a243c22",
+      "matched": true,
+      "observed_status": "invalid",
+      "report_checks": 0
+    }
+  ],
+  "status_accuracy": 1.0
+}

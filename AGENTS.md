@@ -40,3 +40,7 @@ Keep live integrations out of offline profiles. Do not publish .planning or loca
 ## Day 3 import invariants
 
 Validate artifact/state/stub identity before replay. Minimized runs must retain failing event identity/category and satisfy typed guards/dependencies. Never equate recorded reproduction with live remediation. Unsupported event content prevents replay; do not publish payload values in receipts.
+
+## Day 4 corpus integrity
+
+Keep fixture labels independent of evaluator output. A benchmark pass means all labelled statuses and report checks matched; expected negative/invalid cases are not successful domain evaluations. Preserve exact denominators, input hashes, baseline limitations and descriptive timing. Never tune labels to conceal a failed case or publish real private inputs. No live requests are authorized by an offline benchmark.

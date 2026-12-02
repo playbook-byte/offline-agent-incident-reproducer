@@ -59,11 +59,15 @@ def main():
         if not isinstance(payload, dict):
             raise ValueError("the input root must be an object")
         report = evaluate(payload, root=args.root or args.input.parent)
-        if args.output and payload.get("schema_version") == 2:
+        if args.output:
             root = args.root or args.input.parent
-            for artifact in payload.get("inputs", []):
-                if (root / artifact["path"]).resolve() == args.output.resolve():
-                    raise ValueError("output cannot overwrite an input artifact")
+            bundles = [payload]
+            if "corpus_profile" in payload:
+                bundles = [case["input"] for case in payload["cases"]]
+            for bundle in bundles:
+                for artifact in bundle.get("inputs", []):
+                    if (root / artifact["path"]).resolve() == args.output.resolve():
+                        raise ValueError("output cannot overwrite an input artifact")
         encoded = json.dumps(report, indent=2, sort_keys=True, allow_nan=False) + "\n"
         if args.output:
             args.output.parent.mkdir(parents=True, exist_ok=True)

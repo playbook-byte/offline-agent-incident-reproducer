@@ -21,3 +21,5 @@ reports/
 .DS_Store
 
 !docs/adapter-profiles.md
+
+!docs/day4-benchmarks.md

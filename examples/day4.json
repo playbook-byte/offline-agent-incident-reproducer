@@ -1,0 +1,1644 @@
+{
+  "schema_version": 4,
+  "corpus_profile": "day4-labelled-corpus-v1",
+  "cases": [
+    {
+      "id": "incident-01",
+      "category": "reproducible_failure",
+      "expected_status": "pass",
+      "input": {
+        "schema_version": 2,
+        "inputs": [
+          {
+            "id": "request",
+            "path": "inputs/request.json",
+            "sha256": "83121bdbbe7b33c32eb37ffc5cc6390893d768e51fd7bd2cb3e59bd73b11a781",
+            "bytes": 42
+          }
+        ],
+        "initial_state": {
+          "attempt": 0
+        },
+        "initial_state_sha256": "3a2452dbd63e183e802d62272f35f356335b715039816870fed6ed802c3408f7",
+        "adapter_profile": "recorded-incident-import-v1",
+        "trace_profile": "recorded-state-events-v1",
+        "events": [
+          {
+            "id": "noise",
+            "requires": [],
+            "requires_state": {},
+            "state_patch": {
+              "unrelated": true,
+              "noise_kind": 0
+            },
+            "outcome": "ok"
+          },
+          {
+            "id": "prepare",
+            "requires": [],
+            "requires_state": {
+              "attempt": 0
+            },
+            "state_patch": {
+              "ready": true
+            },
+            "outcome": "ok"
+          },
+          {
+            "id": "fail",
+            "requires": [
+              "prepare"
+            ],
+            "requires_state": {
+              "ready": true
+            },
+            "state_patch": {
+              "attempt": 1
+            },
+            "outcome": "timeout"
+          },
+          {
+            "id": "unreachable",
+            "requires": [],
+            "requires_state": {},
+            "state_patch": {},
+            "outcome": "ok"
+          }
+        ],
+        "expected_failure": "timeout",
+        "minimize": true,
+        "stub_registry_sha256": "dd34284346c72dcca57702723cbb77855bfa9c117d29576c4f1811b6ee89900c"
+      },
+      "checks": {
+        "/deletion_one_minimal": true,
+        "/minimized_event_ids": [
+          "prepare",
+          "fail"
+        ]
+      }
+    },
+    {
+      "id": "incident-02",
+      "category": "reproducible_failure",
+      "expected_status": "pass",
+      "input": {
+        "schema_version": 2,
+        "inputs": [
+          {
+            "id": "request",
+            "path": "inputs/request.json",
+            "sha256": "83121bdbbe7b33c32eb37ffc5cc6390893d768e51fd7bd2cb3e59bd73b11a781",
+            "bytes": 42
+          }
+        ],
+        "initial_state": {
+          "attempt": 0
+        },
+        "initial_state_sha256": "3a2452dbd63e183e802d62272f35f356335b715039816870fed6ed802c3408f7",
+        "adapter_profile": "recorded-incident-import-v1",
+        "trace_profile": "recorded-state-events-v1",
+        "events": [
+          {
+            "id": "noise",
+            "requires": [],
+            "requires_state": {},
+            "state_patch": {
+              "unrelated": true,
+              "noise_kind": 1
+            },
+            "outcome": "ok"
+          },
+          {
+            "id": "prepare",
+            "requires": [],
+            "requires_state": {
+              "attempt": 0
+            },
+            "state_patch": {
+              "ready": true
+            },
+            "outcome": "ok"
+          },
+          {
+            "id": "fail",
+            "requires": [
+              "prepare"
+            ],
+            "requires_state": {
+              "ready": true
+            },
+            "state_patch": {
+              "attempt": 1
+            },
+            "outcome": "denied"
+          },
+          {
+            "id": "unreachable",
+            "requires": [],
+            "requires_state": {},
+            "state_patch": {},
+            "outcome": "ok"
+          }
+        ],
+        "expected_failure": "denied",
+        "minimize": true,
+        "stub_registry_sha256": "a4da36fca3db502fa6dd05c2902d365e3f052378714a093ba520c67ede9555bf"
+      },
+      "checks": {
+        "/deletion_one_minimal": true,
+        "/minimized_event_ids": [
+          "prepare",
+          "fail"
+        ]
+      }
+    },
+    {
+      "id": "incident-03",
+      "category": "reproducible_failure",
+      "expected_status": "pass",
+      "input": {
+        "schema_version": 2,
+        "inputs": [
+          {
+            "id": "request",
+            "path": "inputs/request.json",
+            "sha256": "83121bdbbe7b33c32eb37ffc5cc6390893d768e51fd7bd2cb3e59bd73b11a781",
+            "bytes": 42
+          }
+        ],
+        "initial_state": {
+          "attempt": 0
+        },
+        "initial_state_sha256": "3a2452dbd63e183e802d62272f35f356335b715039816870fed6ed802c3408f7",
+        "adapter_profile": "recorded-incident-import-v1",
+        "trace_profile": "recorded-state-events-v1",
+        "events": [
+          {
+            "id": "noise",
+            "requires": [],
+            "requires_state": {},
+            "state_patch": {
+              "unrelated": true,
+              "noise_kind": 2
+            },
+            "outcome": "ok"
+          },
+          {
+            "id": "prepare",
+            "requires": [],
+            "requires_state": {
+              "attempt": 0
+            },
+            "state_patch": {
+              "ready": true
+            },
+            "outcome": "ok"
+          },
+          {
+            "id": "fail",
+            "requires": [
+              "prepare"
+            ],
+            "requires_state": {
+              "ready": true
+            },
+            "state_patch": {
+              "attempt": 1
+            },
+            "outcome": "invalid"
+          },
+          {
+            "id": "unreachable",
+            "requires": [],
+            "requires_state": {},
+            "state_patch": {},
+            "outcome": "ok"
+          }
+        ],
+        "expected_failure": "invalid",
+        "minimize": true,
+        "stub_registry_sha256": "6cd1a05a802f5c4a1fb2505f04c328392d7f453ff407dc06e89186396e204c3f"
+      },
+      "checks": {
+        "/deletion_one_minimal": true,
+        "/minimized_event_ids": [
+          "prepare",
+          "fail"
+        ]
+      }
+    },
+    {
+      "id": "incident-04",
+      "category": "long_noise_prefix",
+      "expected_status": "pass",
+      "input": {
+        "schema_version": 2,
+        "inputs": [
+          {
+            "id": "request",
+            "path": "inputs/request.json",
+            "sha256": "83121bdbbe7b33c32eb37ffc5cc6390893d768e51fd7bd2cb3e59bd73b11a781",
+            "bytes": 42
+          }
+        ],
+        "initial_state": {
+          "attempt": 0
+        },
+        "initial_state_sha256": "3a2452dbd63e183e802d62272f35f356335b715039816870fed6ed802c3408f7",
+        "adapter_profile": "recorded-incident-import-v1",
+        "trace_profile": "recorded-state-events-v1",
+        "events": [
+          {
+            "id": "noise-0",
+            "requires": [],
+            "requires_state": {},
+            "state_patch": {
+              "irrelevant_0": 0
+            },
+            "outcome": "ok"
+          },
+          {
+            "id": "noise-1",
+            "requires": [],
+            "requires_state": {},
+            "state_patch": {
+              "irrelevant_1": 1
+            },
+            "outcome": "ok"
+          },
+          {
+            "id": "noise-2",
+            "requires": [],
+            "requires_state": {},
+            "state_patch": {
+              "irrelevant_2": 2
+            },
+            "outcome": "ok"
+          },
+          {
+            "id": "noise-3",
+            "requires": [],
+            "requires_state": {},
+            "state_patch": {
+              "irrelevant_3": 3
+            },
+            "outcome": "ok"
+          },
+          {
+            "id": "noise-4",
+            "requires": [],
+            "requires_state": {},
+            "state_patch": {
+              "irrelevant_4": 4
+            },
+            "outcome": "ok"
+          },
+          {
+            "id": "noise-5",
+            "requires": [],
+            "requires_state": {},
+            "state_patch": {
+              "irrelevant_5": 5
+            },
+            "outcome": "ok"
+          },
+          {
+            "id": "noise-6",
+            "requires": [],
+            "requires_state": {},
+            "state_patch": {
+              "irrelevant_6": 6
+            },
+            "outcome": "ok"
+          },
+          {
+            "id": "noise-7",
+            "requires": [],
+            "requires_state": {},
+            "state_patch": {
+              "irrelevant_7": 7
+            },
+            "outcome": "ok"
+          },
+          {
+            "id": "prepare",
+            "requires": [],
+            "requires_state": {
+              "attempt": 0
+            },
+            "state_patch": {
+              "ready": true
+            },
+            "outcome": "ok"
+          },
+          {
+            "id": "fail",
+            "requires": [
+              "prepare"
+            ],
+            "requires_state": {
+              "ready": true
+            },
+            "state_patch": {
+              "attempt": 1
+            },
+            "outcome": "timeout"
+          },
+          {
+            "id": "unreachable",
+            "requires": [],
+            "requires_state": {},
+            "state_patch": {},
+            "outcome": "ok"
+          }
+        ],
+        "expected_failure": "timeout",
+        "minimize": true,
+        "stub_registry_sha256": "7579fbb25c641ba018db978a9999b27108a911814cbf0d8710e140adab622595"
+      },
+      "checks": {}
+    },
+    {
+      "id": "incident-05",
+      "category": "state_guard_dependency",
+      "expected_status": "pass",
+      "input": {
+        "schema_version": 2,
+        "inputs": [
+          {
+            "id": "request",
+            "path": "inputs/request.json",
+            "sha256": "83121bdbbe7b33c32eb37ffc5cc6390893d768e51fd7bd2cb3e59bd73b11a781",
+            "bytes": 42
+          }
+        ],
+        "initial_state": {
+          "attempt": 0
+        },
+        "initial_state_sha256": "3a2452dbd63e183e802d62272f35f356335b715039816870fed6ed802c3408f7",
+        "adapter_profile": "recorded-incident-import-v1",
+        "trace_profile": "recorded-state-events-v1",
+        "events": [
+          {
+            "id": "noise",
+            "requires": [],
+            "requires_state": {},
+            "state_patch": {
+              "unrelated": true
+            },
+            "outcome": "ok"
+          },
+          {
+            "id": "prepare",
+            "requires": [],
+            "requires_state": {
+              "attempt": 0
+            },
+            "state_patch": {
+              "ready": true
+            },
+            "outcome": "ok"
+          },
+          {
+            "id": "fail",
+            "requires": [],
+            "requires_state": {
+              "ready": true
+            },
+            "state_patch": {
+              "attempt": 1
+            },
+            "outcome": "timeout"
+          },
+          {
+            "id": "unreachable",
+            "requires": [],
+            "requires_state": {},
+            "state_patch": {},
+            "outcome": "ok"
+          }
+        ],
+        "expected_failure": "timeout",
+        "minimize": true,
+        "stub_registry_sha256": "acd2d73625034049b2b593be2308deb8b934016b0ca0a334a64b042d4ac62947"
+      },
+      "checks": {}
+    },
+    {
+      "id": "incident-06",
+      "category": "explicit_dependency_kept",
+      "expected_status": "pass",
+      "input": {
+        "schema_version": 2,
+        "inputs": [
+          {
+            "id": "request",
+            "path": "inputs/request.json",
+            "sha256": "83121bdbbe7b33c32eb37ffc5cc6390893d768e51fd7bd2cb3e59bd73b11a781",
+            "bytes": 42
+          }
+        ],
+        "initial_state": {
+          "attempt": 0
+        },
+        "initial_state_sha256": "3a2452dbd63e183e802d62272f35f356335b715039816870fed6ed802c3408f7",
+        "adapter_profile": "recorded-incident-import-v1",
+        "trace_profile": "recorded-state-events-v1",
+        "events": [
+          {
+            "id": "noise",
+            "requires": [],
+            "requires_state": {},
+            "state_patch": {
+              "unrelated": true
+            },
+            "outcome": "ok"
+          },
+          {
+            "id": "prepare",
+            "requires": [
+              "noise"
+            ],
+            "requires_state": {
+              "attempt": 0
+            },
+            "state_patch": {
+              "ready": true
+            },
+            "outcome": "ok"
+          },
+          {
+            "id": "fail",
+            "requires": [
+              "prepare"
+            ],
+            "requires_state": {
+              "ready": true
+            },
+            "state_patch": {
+              "attempt": 1
+            },
+            "outcome": "timeout"
+          },
+          {
+            "id": "unreachable",
+            "requires": [],
+            "requires_state": {},
+            "state_patch": {},
+            "outcome": "ok"
+          }
+        ],
+        "expected_failure": "timeout",
+        "minimize": true,
+        "stub_registry_sha256": "6f3b4dff1c3b8e52916b2ae42f516482bbd62945ff20e49afef9e258b6d52765"
+      },
+      "checks": {
+        "/minimized_event_ids": [
+          "noise",
+          "prepare",
+          "fail"
+        ]
+      }
+    },
+    {
+      "id": "incident-07",
+      "category": "mcp_recorded_failure",
+      "expected_status": "pass",
+      "input": {
+        "schema_version": 2,
+        "inputs": [
+          {
+            "id": "request",
+            "path": "inputs/request.json",
+            "sha256": "83121bdbbe7b33c32eb37ffc5cc6390893d768e51fd7bd2cb3e59bd73b11a781",
+            "bytes": 42
+          }
+        ],
+        "initial_state": {
+          "attempt": 0
+        },
+        "initial_state_sha256": "3a2452dbd63e183e802d62272f35f356335b715039816870fed6ed802c3408f7",
+        "adapter_profile": "recorded-incident-import-v1",
+        "trace_profile": "mcp-tool-pairs-2025-06-18-v1",
+        "events": [
+          {
+            "id": "noise",
+            "requires": [],
+            "requires_state": {},
+            "state_patch": {
+              "unrelated": true
+            },
+            "request": {
+              "jsonrpc": "2.0",
+              "id": 0,
+              "method": "tools/call",
+              "params": {
+                "name": "synthetic_tool",
+                "arguments": {}
+              }
+            },
+            "response": {
+              "jsonrpc": "2.0",
+              "id": 0,
+              "result": {
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "synthetic result"
+                  }
+                ],
+                "isError": false
+              }
+            }
+          },
+          {
+            "id": "prepare",
+            "requires": [],
+            "requires_state": {
+              "attempt": 0
+            },
+            "state_patch": {
+              "ready": true
+            },
+            "request": {
+              "jsonrpc": "2.0",
+              "id": 1,
+              "method": "tools/call",
+              "params": {
+                "name": "synthetic_tool",
+                "arguments": {}
+              }
+            },
+            "response": {
+              "jsonrpc": "2.0",
+              "id": 1,
+              "result": {
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "synthetic result"
+                  }
+                ],
+                "isError": false
+              }
+            }
+          },
+          {
+            "id": "fail",
+            "requires": [
+              "prepare"
+            ],
+            "requires_state": {
+              "ready": true
+            },
+            "state_patch": {
+              "attempt": 1
+            },
+            "request": {
+              "jsonrpc": "2.0",
+              "id": 2,
+              "method": "tools/call",
+              "params": {
+                "name": "synthetic_tool",
+                "arguments": {}
+              }
+            },
+            "response": {
+              "jsonrpc": "2.0",
+              "id": 2,
+              "result": {
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "synthetic result"
+                  }
+                ],
+                "isError": true
+              }
+            }
+          },
+          {
+            "id": "unreachable",
+            "requires": [],
+            "requires_state": {},
+            "state_patch": {},
+            "request": {
+              "jsonrpc": "2.0",
+              "id": 3,
+              "method": "tools/call",
+              "params": {
+                "name": "synthetic_tool",
+                "arguments": {}
+              }
+            },
+            "response": {
+              "jsonrpc": "2.0",
+              "id": 3,
+              "result": {
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "synthetic result"
+                  }
+                ],
+                "isError": false
+              }
+            }
+          }
+        ],
+        "expected_failure": "invalid",
+        "minimize": true,
+        "stub_registry_sha256": "b06ab2bc306e3762377bf15258f841d091b3f6079a9cf5acd4bb3a8b1c2e2215"
+      },
+      "checks": {}
+    },
+    {
+      "id": "incident-08",
+      "category": "sensitive_payload_omitted",
+      "expected_status": "pass",
+      "input": {
+        "schema_version": 2,
+        "inputs": [
+          {
+            "id": "request",
+            "path": "inputs/request.json",
+            "sha256": "83121bdbbe7b33c32eb37ffc5cc6390893d768e51fd7bd2cb3e59bd73b11a781",
+            "bytes": 42
+          }
+        ],
+        "initial_state": {
+          "attempt": 0,
+          "secret": "SYNTHETIC_INCIDENT_PRIVATE"
+        },
+        "initial_state_sha256": "926a9a26489c385ec4a4f5823674001c2919795d00ce18b5e12a44f2aa459628",
+        "adapter_profile": "recorded-incident-import-v1",
+        "trace_profile": "recorded-state-events-v1",
+        "events": [
+          {
+            "id": "noise",
+            "requires": [],
+            "requires_state": {},
+            "state_patch": {
+              "unrelated": true,
+              "token": "SYNTHETIC_TOOL_PRIVATE"
+            },
+            "outcome": "ok"
+          },
+          {
+            "id": "prepare",
+            "requires": [],
+            "requires_state": {
+              "attempt": 0
+            },
+            "state_patch": {
+              "ready": true
+            },
+            "outcome": "ok"
+          },
+          {
+            "id": "fail",
+            "requires": [
+              "prepare"
+            ],
+            "requires_state": {
+              "ready": true
+            },
+            "state_patch": {
+              "attempt": 1
+            },
+            "outcome": "timeout"
+          },
+          {
+            "id": "unreachable",
+            "requires": [],
+            "requires_state": {},
+            "state_patch": {},
+            "outcome": "ok"
+          }
+        ],
+        "expected_failure": "timeout",
+        "minimize": true,
+        "stub_registry_sha256": "e59c1988e4939132739d4db68bfd8c7d1adb097d64ff34c132e38796a2360383"
+      },
+      "checks": {}
+    },
+    {
+      "id": "incident-09",
+      "category": "multi_guard_failure",
+      "expected_status": "pass",
+      "input": {
+        "schema_version": 2,
+        "inputs": [
+          {
+            "id": "request",
+            "path": "inputs/request.json",
+            "sha256": "83121bdbbe7b33c32eb37ffc5cc6390893d768e51fd7bd2cb3e59bd73b11a781",
+            "bytes": 42
+          }
+        ],
+        "initial_state": {
+          "attempt": 0
+        },
+        "initial_state_sha256": "3a2452dbd63e183e802d62272f35f356335b715039816870fed6ed802c3408f7",
+        "adapter_profile": "recorded-incident-import-v1",
+        "trace_profile": "recorded-state-events-v1",
+        "events": [
+          {
+            "id": "noise",
+            "requires": [],
+            "requires_state": {},
+            "state_patch": {
+              "unrelated": true
+            },
+            "outcome": "ok"
+          },
+          {
+            "id": "prepare",
+            "requires": [],
+            "requires_state": {
+              "attempt": 0
+            },
+            "state_patch": {
+              "ready": true
+            },
+            "outcome": "ok"
+          },
+          {
+            "id": "fail",
+            "requires": [
+              "prepare"
+            ],
+            "requires_state": {
+              "ready": true,
+              "attempt": 0
+            },
+            "state_patch": {
+              "attempt": 1
+            },
+            "outcome": "timeout"
+          },
+          {
+            "id": "unreachable",
+            "requires": [],
+            "requires_state": {},
+            "state_patch": {},
+            "outcome": "ok"
+          }
+        ],
+        "expected_failure": "timeout",
+        "minimize": true,
+        "stub_registry_sha256": "247f7ed8f10c08878a810e39a57a3bbd8d87b782cf0fba3ab2675fcbce90d3ed"
+      },
+      "checks": {}
+    },
+    {
+      "id": "incident-10",
+      "category": "unreachable_tail",
+      "expected_status": "pass",
+      "input": {
+        "schema_version": 2,
+        "inputs": [
+          {
+            "id": "request",
+            "path": "inputs/request.json",
+            "sha256": "83121bdbbe7b33c32eb37ffc5cc6390893d768e51fd7bd2cb3e59bd73b11a781",
+            "bytes": 42
+          }
+        ],
+        "initial_state": {
+          "attempt": 0
+        },
+        "initial_state_sha256": "3a2452dbd63e183e802d62272f35f356335b715039816870fed6ed802c3408f7",
+        "adapter_profile": "recorded-incident-import-v1",
+        "trace_profile": "recorded-state-events-v1",
+        "events": [
+          {
+            "id": "noise",
+            "requires": [],
+            "requires_state": {},
+            "state_patch": {
+              "unrelated": true
+            },
+            "outcome": "ok"
+          },
+          {
+            "id": "prepare",
+            "requires": [],
+            "requires_state": {
+              "attempt": 0
+            },
+            "state_patch": {
+              "ready": true
+            },
+            "outcome": "ok"
+          },
+          {
+            "id": "fail",
+            "requires": [
+              "prepare"
+            ],
+            "requires_state": {
+              "ready": true
+            },
+            "state_patch": {
+              "attempt": 1
+            },
+            "outcome": "timeout"
+          },
+          {
+            "id": "unreachable",
+            "requires": [],
+            "requires_state": {},
+            "state_patch": {
+              "unreachable_value": "SYNTHETIC_UNREACHABLE"
+            },
+            "outcome": "ok"
+          }
+        ],
+        "expected_failure": "timeout",
+        "minimize": true,
+        "stub_registry_sha256": "f7ff58d9c8e31d8c8c5b10f67a5e7a88ecff6062f88bf14f6a80a5ceb4c180d2"
+      },
+      "checks": {}
+    },
+    {
+      "id": "incident-11",
+      "category": "artifact_tamper",
+      "expected_status": "fail",
+      "input": {
+        "schema_version": 2,
+        "inputs": [
+          {
+            "id": "request",
+            "path": "inputs/request.json",
+            "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+            "bytes": 42
+          }
+        ],
+        "initial_state": {
+          "attempt": 0
+        },
+        "initial_state_sha256": "3a2452dbd63e183e802d62272f35f356335b715039816870fed6ed802c3408f7",
+        "adapter_profile": "recorded-incident-import-v1",
+        "trace_profile": "recorded-state-events-v1",
+        "events": [
+          {
+            "id": "noise",
+            "requires": [],
+            "requires_state": {},
+            "state_patch": {
+              "unrelated": true
+            },
+            "outcome": "ok"
+          },
+          {
+            "id": "prepare",
+            "requires": [],
+            "requires_state": {
+              "attempt": 0
+            },
+            "state_patch": {
+              "ready": true
+            },
+            "outcome": "ok"
+          },
+          {
+            "id": "fail",
+            "requires": [
+              "prepare"
+            ],
+            "requires_state": {
+              "ready": true
+            },
+            "state_patch": {
+              "attempt": 1
+            },
+            "outcome": "timeout"
+          },
+          {
+            "id": "unreachable",
+            "requires": [],
+            "requires_state": {},
+            "state_patch": {},
+            "outcome": "ok"
+          }
+        ],
+        "expected_failure": "timeout",
+        "minimize": true,
+        "stub_registry_sha256": "c01babc635454a9430e44fa7e888f23d7ab84832f07fdd1893092e335be7a3f2"
+      },
+      "checks": {
+        "/replay_skipped": "integrity_or_unsupported_fields"
+      }
+    },
+    {
+      "id": "incident-12",
+      "category": "stub_tamper",
+      "expected_status": "fail",
+      "input": {
+        "schema_version": 2,
+        "inputs": [
+          {
+            "id": "request",
+            "path": "inputs/request.json",
+            "sha256": "83121bdbbe7b33c32eb37ffc5cc6390893d768e51fd7bd2cb3e59bd73b11a781",
+            "bytes": 42
+          }
+        ],
+        "initial_state": {
+          "attempt": 0
+        },
+        "initial_state_sha256": "3a2452dbd63e183e802d62272f35f356335b715039816870fed6ed802c3408f7",
+        "adapter_profile": "recorded-incident-import-v1",
+        "trace_profile": "recorded-state-events-v1",
+        "events": [
+          {
+            "id": "noise",
+            "requires": [],
+            "requires_state": {},
+            "state_patch": {
+              "unrelated": true
+            },
+            "outcome": "ok"
+          },
+          {
+            "id": "prepare",
+            "requires": [],
+            "requires_state": {
+              "attempt": 0
+            },
+            "state_patch": {
+              "ready": true
+            },
+            "outcome": "ok"
+          },
+          {
+            "id": "fail",
+            "requires": [
+              "prepare"
+            ],
+            "requires_state": {
+              "ready": true
+            },
+            "state_patch": {
+              "attempt": 1
+            },
+            "outcome": "timeout"
+          },
+          {
+            "id": "unreachable",
+            "requires": [],
+            "requires_state": {},
+            "state_patch": {},
+            "outcome": "ok"
+          }
+        ],
+        "expected_failure": "timeout",
+        "minimize": true,
+        "stub_registry_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "checks": {
+        "/stub_pin_valid": false
+      }
+    },
+    {
+      "id": "incident-13",
+      "category": "state_tamper",
+      "expected_status": "fail",
+      "input": {
+        "schema_version": 2,
+        "inputs": [
+          {
+            "id": "request",
+            "path": "inputs/request.json",
+            "sha256": "83121bdbbe7b33c32eb37ffc5cc6390893d768e51fd7bd2cb3e59bd73b11a781",
+            "bytes": 42
+          }
+        ],
+        "initial_state": {
+          "attempt": 100
+        },
+        "initial_state_sha256": "3a2452dbd63e183e802d62272f35f356335b715039816870fed6ed802c3408f7",
+        "adapter_profile": "recorded-incident-import-v1",
+        "trace_profile": "recorded-state-events-v1",
+        "events": [
+          {
+            "id": "noise",
+            "requires": [],
+            "requires_state": {},
+            "state_patch": {
+              "unrelated": true
+            },
+            "outcome": "ok"
+          },
+          {
+            "id": "prepare",
+            "requires": [],
+            "requires_state": {
+              "attempt": 0
+            },
+            "state_patch": {
+              "ready": true
+            },
+            "outcome": "ok"
+          },
+          {
+            "id": "fail",
+            "requires": [
+              "prepare"
+            ],
+            "requires_state": {
+              "ready": true
+            },
+            "state_patch": {
+              "attempt": 1
+            },
+            "outcome": "timeout"
+          },
+          {
+            "id": "unreachable",
+            "requires": [],
+            "requires_state": {},
+            "state_patch": {},
+            "outcome": "ok"
+          }
+        ],
+        "expected_failure": "timeout",
+        "minimize": true,
+        "stub_registry_sha256": "c01babc635454a9430e44fa7e888f23d7ab84832f07fdd1893092e335be7a3f2"
+      },
+      "checks": {
+        "/initial_state_valid": false
+      }
+    },
+    {
+      "id": "incident-14",
+      "category": "reordered_dependency",
+      "expected_status": "invalid",
+      "input": {
+        "schema_version": 2,
+        "inputs": [
+          {
+            "id": "request",
+            "path": "inputs/request.json",
+            "sha256": "83121bdbbe7b33c32eb37ffc5cc6390893d768e51fd7bd2cb3e59bd73b11a781",
+            "bytes": 42
+          }
+        ],
+        "initial_state": {
+          "attempt": 0
+        },
+        "initial_state_sha256": "3a2452dbd63e183e802d62272f35f356335b715039816870fed6ed802c3408f7",
+        "adapter_profile": "recorded-incident-import-v1",
+        "trace_profile": "recorded-state-events-v1",
+        "events": [
+          {
+            "id": "noise",
+            "requires": [],
+            "requires_state": {},
+            "state_patch": {
+              "unrelated": true
+            },
+            "outcome": "ok"
+          },
+          {
+            "id": "fail",
+            "requires": [
+              "prepare"
+            ],
+            "requires_state": {
+              "ready": true
+            },
+            "state_patch": {
+              "attempt": 1
+            },
+            "outcome": "timeout"
+          },
+          {
+            "id": "prepare",
+            "requires": [],
+            "requires_state": {
+              "attempt": 0
+            },
+            "state_patch": {
+              "ready": true
+            },
+            "outcome": "ok"
+          },
+          {
+            "id": "unreachable",
+            "requires": [],
+            "requires_state": {},
+            "state_patch": {},
+            "outcome": "ok"
+          }
+        ],
+        "expected_failure": "timeout",
+        "minimize": true,
+        "stub_registry_sha256": "c01babc635454a9430e44fa7e888f23d7ab84832f07fdd1893092e335be7a3f2"
+      },
+      "checks": {},
+      "expected_error": "graph_invalid"
+    },
+    {
+      "id": "incident-15",
+      "category": "missing_dependency",
+      "expected_status": "invalid",
+      "input": {
+        "schema_version": 2,
+        "inputs": [
+          {
+            "id": "request",
+            "path": "inputs/request.json",
+            "sha256": "83121bdbbe7b33c32eb37ffc5cc6390893d768e51fd7bd2cb3e59bd73b11a781",
+            "bytes": 42
+          }
+        ],
+        "initial_state": {
+          "attempt": 0
+        },
+        "initial_state_sha256": "3a2452dbd63e183e802d62272f35f356335b715039816870fed6ed802c3408f7",
+        "adapter_profile": "recorded-incident-import-v1",
+        "trace_profile": "recorded-state-events-v1",
+        "events": [
+          {
+            "id": "noise",
+            "requires": [],
+            "requires_state": {},
+            "state_patch": {
+              "unrelated": true
+            },
+            "outcome": "ok"
+          },
+          {
+            "id": "prepare",
+            "requires": [],
+            "requires_state": {
+              "attempt": 0
+            },
+            "state_patch": {
+              "ready": true
+            },
+            "outcome": "ok"
+          },
+          {
+            "id": "fail",
+            "requires": [
+              "missing"
+            ],
+            "requires_state": {
+              "ready": true
+            },
+            "state_patch": {
+              "attempt": 1
+            },
+            "outcome": "timeout"
+          },
+          {
+            "id": "unreachable",
+            "requires": [],
+            "requires_state": {},
+            "state_patch": {},
+            "outcome": "ok"
+          }
+        ],
+        "expected_failure": "timeout",
+        "minimize": true,
+        "stub_registry_sha256": "c01babc635454a9430e44fa7e888f23d7ab84832f07fdd1893092e335be7a3f2"
+      },
+      "checks": {},
+      "expected_error": "graph_invalid"
+    },
+    {
+      "id": "incident-16",
+      "category": "missing_input_file",
+      "expected_status": "invalid",
+      "input": {
+        "schema_version": 2,
+        "inputs": [
+          {
+            "id": "request",
+            "path": "inputs/absent.json",
+            "sha256": "83121bdbbe7b33c32eb37ffc5cc6390893d768e51fd7bd2cb3e59bd73b11a781",
+            "bytes": 42
+          }
+        ],
+        "initial_state": {
+          "attempt": 0
+        },
+        "initial_state_sha256": "3a2452dbd63e183e802d62272f35f356335b715039816870fed6ed802c3408f7",
+        "adapter_profile": "recorded-incident-import-v1",
+        "trace_profile": "recorded-state-events-v1",
+        "events": [
+          {
+            "id": "noise",
+            "requires": [],
+            "requires_state": {},
+            "state_patch": {
+              "unrelated": true
+            },
+            "outcome": "ok"
+          },
+          {
+            "id": "prepare",
+            "requires": [],
+            "requires_state": {
+              "attempt": 0
+            },
+            "state_patch": {
+              "ready": true
+            },
+            "outcome": "ok"
+          },
+          {
+            "id": "fail",
+            "requires": [
+              "prepare"
+            ],
+            "requires_state": {
+              "ready": true
+            },
+            "state_patch": {
+              "attempt": 1
+            },
+            "outcome": "timeout"
+          },
+          {
+            "id": "unreachable",
+            "requires": [],
+            "requires_state": {},
+            "state_patch": {},
+            "outcome": "ok"
+          }
+        ],
+        "expected_failure": "timeout",
+        "minimize": true,
+        "stub_registry_sha256": "c01babc635454a9430e44fa7e888f23d7ab84832f07fdd1893092e335be7a3f2"
+      },
+      "checks": {},
+      "expected_error": "missing_file"
+    },
+    {
+      "id": "incident-17",
+      "category": "unsupported_event",
+      "expected_status": "fail",
+      "input": {
+        "schema_version": 2,
+        "inputs": [
+          {
+            "id": "request",
+            "path": "inputs/request.json",
+            "sha256": "83121bdbbe7b33c32eb37ffc5cc6390893d768e51fd7bd2cb3e59bd73b11a781",
+            "bytes": 42
+          }
+        ],
+        "initial_state": {
+          "attempt": 0
+        },
+        "initial_state_sha256": "3a2452dbd63e183e802d62272f35f356335b715039816870fed6ed802c3408f7",
+        "adapter_profile": "recorded-incident-import-v1",
+        "trace_profile": "recorded-state-events-v1",
+        "events": [
+          {
+            "id": "noise",
+            "requires": [],
+            "requires_state": {},
+            "state_patch": {
+              "unrelated": true
+            },
+            "outcome": "ok"
+          },
+          {
+            "id": "prepare",
+            "requires": [],
+            "requires_state": {
+              "attempt": 0
+            },
+            "state_patch": {
+              "ready": true
+            },
+            "outcome": "ok",
+            "private-command": "never execute"
+          },
+          {
+            "id": "fail",
+            "requires": [
+              "prepare"
+            ],
+            "requires_state": {
+              "ready": true
+            },
+            "state_patch": {
+              "attempt": 1
+            },
+            "outcome": "timeout"
+          },
+          {
+            "id": "unreachable",
+            "requires": [],
+            "requires_state": {},
+            "state_patch": {},
+            "outcome": "ok"
+          }
+        ],
+        "expected_failure": "timeout",
+        "minimize": true,
+        "stub_registry_sha256": "c01babc635454a9430e44fa7e888f23d7ab84832f07fdd1893092e335be7a3f2"
+      },
+      "checks": {
+        "/replay_skipped": "integrity_or_unsupported_fields"
+      }
+    },
+    {
+      "id": "incident-18",
+      "category": "duplicate_event",
+      "expected_status": "invalid",
+      "input": {
+        "schema_version": 2,
+        "inputs": [
+          {
+            "id": "request",
+            "path": "inputs/request.json",
+            "sha256": "83121bdbbe7b33c32eb37ffc5cc6390893d768e51fd7bd2cb3e59bd73b11a781",
+            "bytes": 42
+          }
+        ],
+        "initial_state": {
+          "attempt": 0
+        },
+        "initial_state_sha256": "3a2452dbd63e183e802d62272f35f356335b715039816870fed6ed802c3408f7",
+        "adapter_profile": "recorded-incident-import-v1",
+        "trace_profile": "recorded-state-events-v1",
+        "events": [
+          {
+            "id": "prepare",
+            "requires": [],
+            "requires_state": {},
+            "state_patch": {
+              "unrelated": true
+            },
+            "outcome": "ok"
+          },
+          {
+            "id": "prepare",
+            "requires": [],
+            "requires_state": {
+              "attempt": 0
+            },
+            "state_patch": {
+              "ready": true
+            },
+            "outcome": "ok"
+          },
+          {
+            "id": "fail",
+            "requires": [
+              "prepare"
+            ],
+            "requires_state": {
+              "ready": true
+            },
+            "state_patch": {
+              "attempt": 1
+            },
+            "outcome": "timeout"
+          },
+          {
+            "id": "unreachable",
+            "requires": [],
+            "requires_state": {},
+            "state_patch": {},
+            "outcome": "ok"
+          }
+        ],
+        "expected_failure": "timeout",
+        "minimize": true,
+        "stub_registry_sha256": "c01babc635454a9430e44fa7e888f23d7ab84832f07fdd1893092e335be7a3f2"
+      },
+      "checks": {},
+      "expected_error": "duplicate_identity"
+    },
+    {
+      "id": "incident-19",
+      "category": "typed_guard_negative",
+      "expected_status": "fail",
+      "input": {
+        "schema_version": 2,
+        "inputs": [
+          {
+            "id": "request",
+            "path": "inputs/request.json",
+            "sha256": "83121bdbbe7b33c32eb37ffc5cc6390893d768e51fd7bd2cb3e59bd73b11a781",
+            "bytes": 42
+          }
+        ],
+        "initial_state": {
+          "attempt": 0
+        },
+        "initial_state_sha256": "3a2452dbd63e183e802d62272f35f356335b715039816870fed6ed802c3408f7",
+        "adapter_profile": "recorded-incident-import-v1",
+        "trace_profile": "recorded-state-events-v1",
+        "events": [
+          {
+            "id": "noise",
+            "requires": [],
+            "requires_state": {},
+            "state_patch": {
+              "unrelated": true
+            },
+            "outcome": "ok"
+          },
+          {
+            "id": "prepare",
+            "requires": [],
+            "requires_state": {
+              "attempt": false
+            },
+            "state_patch": {
+              "ready": true
+            },
+            "outcome": "ok"
+          },
+          {
+            "id": "fail",
+            "requires": [
+              "prepare"
+            ],
+            "requires_state": {
+              "ready": true
+            },
+            "state_patch": {
+              "attempt": 1
+            },
+            "outcome": "timeout"
+          },
+          {
+            "id": "unreachable",
+            "requires": [],
+            "requires_state": {},
+            "state_patch": {},
+            "outcome": "ok"
+          }
+        ],
+        "expected_failure": "timeout",
+        "minimize": true,
+        "stub_registry_sha256": "a0580832e565f44516581fb6b5b12de05d9676c30ea013ed224501a397930845"
+      },
+      "checks": {
+        "/original_replay/blocked": "state_guard"
+      }
+    },
+    {
+      "id": "incident-20",
+      "category": "mcp_pair_identity",
+      "expected_status": "invalid",
+      "input": {
+        "schema_version": 2,
+        "inputs": [
+          {
+            "id": "request",
+            "path": "inputs/request.json",
+            "sha256": "83121bdbbe7b33c32eb37ffc5cc6390893d768e51fd7bd2cb3e59bd73b11a781",
+            "bytes": 42
+          }
+        ],
+        "initial_state": {
+          "attempt": 0
+        },
+        "initial_state_sha256": "3a2452dbd63e183e802d62272f35f356335b715039816870fed6ed802c3408f7",
+        "adapter_profile": "recorded-incident-import-v1",
+        "trace_profile": "mcp-tool-pairs-2025-06-18-v1",
+        "events": [
+          {
+            "id": "noise",
+            "requires": [],
+            "requires_state": {},
+            "state_patch": {
+              "unrelated": true
+            },
+            "request": {
+              "jsonrpc": "2.0",
+              "id": 0,
+              "method": "tools/call",
+              "params": {
+                "name": "synthetic_tool",
+                "arguments": {}
+              }
+            },
+            "response": {
+              "jsonrpc": "2.0",
+              "id": 0,
+              "result": {
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "synthetic result"
+                  }
+                ],
+                "isError": false
+              }
+            }
+          },
+          {
+            "id": "prepare",
+            "requires": [],
+            "requires_state": {
+              "attempt": 0
+            },
+            "state_patch": {
+              "ready": true
+            },
+            "request": {
+              "jsonrpc": "2.0",
+              "id": 1,
+              "method": "tools/call",
+              "params": {
+                "name": "synthetic_tool",
+                "arguments": {}
+              }
+            },
+            "response": {
+              "jsonrpc": "2.0",
+              "id": 1,
+              "result": {
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "synthetic result"
+                  }
+                ],
+                "isError": false
+              }
+            }
+          },
+          {
+            "id": "fail",
+            "requires": [
+              "prepare"
+            ],
+            "requires_state": {
+              "ready": true
+            },
+            "state_patch": {
+              "attempt": 1
+            },
+            "request": {
+              "jsonrpc": "2.0",
+              "id": 2,
+              "method": "tools/call",
+              "params": {
+                "name": "synthetic_tool",
+                "arguments": {}
+              }
+            },
+            "response": {
+              "jsonrpc": "2.0",
+              "id": 999,
+              "result": {
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "synthetic result"
+                  }
+                ],
+                "isError": true
+              }
+            }
+          },
+          {
+            "id": "unreachable",
+            "requires": [],
+            "requires_state": {},
+            "state_patch": {},
+            "request": {
+              "jsonrpc": "2.0",
+              "id": 3,
+              "method": "tools/call",
+              "params": {
+                "name": "synthetic_tool",
+                "arguments": {}
+              }
+            },
+            "response": {
+              "jsonrpc": "2.0",
+              "id": 3,
+              "result": {
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "synthetic result"
+                  }
+                ],
+                "isError": false
+              }
+            }
+          }
+        ],
+        "expected_failure": "invalid",
+        "minimize": true,
+        "stub_registry_sha256": "b06ab2bc306e3762377bf15258f841d091b3f6079a9cf5acd4bb3a8b1c2e2215"
+      },
+      "checks": {}
+    }
+  ]
+}
