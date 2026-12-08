@@ -1,0 +1,10 @@
+{
+  "automatic_redaction": false,
+  "format": "recorded-bundle-disclosure-v1",
+  "initial_state": "retained",
+  "raw_input_files": "retained byte-for-byte",
+  "removed_events": 2,
+  "report_payload_values_emitted": false,
+  "retained_event_bodies": "retained",
+  "warning": "Use synthetic data for public sharing; hashes do not anonymize private content."
+}

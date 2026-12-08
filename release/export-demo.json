@@ -1,0 +1,22 @@
+{
+  "bundle_manifest": "manifest.json",
+  "copied_inputs": 1,
+  "disclosure": {
+    "automatic_redaction": false,
+    "format": "recorded-bundle-disclosure-v1",
+    "initial_state": "retained",
+    "raw_input_files": "retained byte-for-byte",
+    "removed_events": 2,
+    "report_payload_values_emitted": false,
+    "retained_event_bodies": "retained",
+    "warning": "Use synthetic data for public sharing; hashes do not anonymize private content."
+  },
+  "exported": true,
+  "exported_manifest_sha256": "5c106a41c3b648fc5864e39ca5759959f9162ac8112b3a51aec197246f697494",
+  "external_effects": 0,
+  "failure_signature_preserved": true,
+  "passed": true,
+  "retained_events": 2,
+  "source_events": 4,
+  "source_manifest_sha256": "90bbb8ff662e0f06a36bf3eee98a087aa62da809a5806d0bf3fb16a9bda806e5"
+}

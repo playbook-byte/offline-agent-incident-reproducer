@@ -1,0 +1,39 @@
+{
+  "deletion_one_minimal": false,
+  "external_effects": 0,
+  "initial_state_sha256": "3a2452dbd63e183e802d62272f35f356335b715039816870fed6ed802c3408f7",
+  "initial_state_valid": true,
+  "inputs": [
+    {
+      "bytes": 42,
+      "id": "request",
+      "integrity_valid": true,
+      "sha256": "83121bdbbe7b33c32eb37ffc5cc6390893d768e51fd7bd2cb3e59bd73b11a781"
+    }
+  ],
+  "inputs_valid": true,
+  "manifest_sha256": "338625fbd44ff2f285ae54bc64f0c0364ea277c57c96de0b151dd2649475a0a2",
+  "minimization_attempts": 0,
+  "minimized_event_ids": [],
+  "original_replay": {
+    "blocked": null,
+    "failure": {
+      "id": "fail",
+      "outcome": "timeout"
+    },
+    "replayed": [
+      "noise",
+      "prepare",
+      "fail"
+    ],
+    "state_sha256": "3353b2abb503140e34e66a55718882e8e3ccfe790d019b488071d62c7384cbac"
+  },
+  "passed": false,
+  "profile": "recorded-incident-import-v1",
+  "source_events": 4,
+  "source_sha256": "c01babc635454a9430e44fa7e888f23d7ab84832f07fdd1893092e335be7a3f2",
+  "stub_pin_valid": true,
+  "stub_registry_sha256": "c01babc635454a9430e44fa7e888f23d7ab84832f07fdd1893092e335be7a3f2",
+  "trace_profile": "recorded-state-events-v1",
+  "unsupported_fields": []
+}

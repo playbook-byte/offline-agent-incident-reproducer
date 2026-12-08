@@ -1,0 +1,21 @@
+{
+  "release_version": "0.5.0rc1",
+  "project_license": "Apache-2.0",
+  "original_material": [
+    "src implementation",
+    "synthetic fixtures",
+    "documentation",
+    "README graphics"
+  ],
+  "upstream_implementation_vendored": false,
+  "external_profiles_are_references_not_certifications": true,
+  "default_runtime_dependencies": [],
+  "optional_components": {
+    "presidio-analyzer": "not-used",
+    "opa": "not-used",
+    "opentelemetry": "not-used"
+  },
+  "dependency_lock_scope": "requirements-release.txt pins release tools; no claim of full transitive optional-dependency lock or byte-reproducible wheels",
+  "source_references": "docs/adapter-profiles.md; release/profile-matrix.json",
+  "fixture_provenance": "original authored synthetic scenarios; trace SDK captures documented in examples/capture-provenance.json where present"
+}

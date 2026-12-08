@@ -125,7 +125,7 @@ Version 2 verifies declared input hashes and lengths, verifies initial state, th
 | Day 4 | Twenty original failed runs with malformed, missing, reordered and sensitive-content cases. Measure reproduction and bundle-size reduction. |
 | Day 5 | Fresh-install bundle export/replay walkthrough, redaction report, minimized example corpus and release candidate. |
 
-Days 1–4 are implemented within the pinned profiles documented below. Day 5 release work remains planned. Keep measured compatibility, security and performance tied to the exact code and fixtures used.
+Days 1–5 are implemented within the pinned offline profiles documented below. Version 0.5.0rc1 is a release candidate; read the acceptance walkthrough and known limits. Keep measured compatibility, security and performance tied to the exact code and fixtures used.
 
 ## Contributing and security
 
@@ -199,3 +199,7 @@ Run `offline-agent-incident-reproducer --input examples/day3.json` or `examples/
 Run `offline-agent-incident-reproducer --input examples/day4.json` for the deterministic corpus report. 20 labelled suite cases matched their status and report checks in the observed run. Read [method, baseline, denominators and limitations](docs/day4-benchmarks.md), [sanitized corpus](examples/day4.json), [deterministic expected report](examples/day4.expected.json) and [measured local results](benchmarks/day4-results.json).
 
 `PYTHONPATH=src python tools/run_benchmark.py --timing` reproduces descriptive per-case latency. A corpus pass includes correctly rejected negative/invalid cases; it does not mean every underlying operation succeeded. Inputs are original synthetic fixtures. No live-provider probes or production-performance claims are included.
+
+## Day 5 — 0.5.0rc1 release candidate
+
+Follow the [clean-clone, install, negative/recovery and packaging walkthrough](docs/release-candidate.md). The [fixture manifest](release/fixture-manifest.json), [profile matrix](release/profile-matrix.json) and [provenance record](release/provenance.json) define this candidate. `python tools/release_manifest.py` checks inventory; `python tools/check_release.py` builds and exercises both source-wheel and sdist-wheel installs. Private vulnerability reporting is configured in [SECURITY.md](SECURITY.md).

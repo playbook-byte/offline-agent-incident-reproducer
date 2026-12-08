@@ -1,0 +1,134 @@
+{
+  "corpus": {
+    "canonical_input_sha256": "52c8cdf10634be20a4fdabdd013ad2dc4dc13029a47a2b638047132c55f4b6a2",
+    "cases": 20,
+    "matched_cases": 20,
+    "profile": "day4-labelled-corpus-v1",
+    "schema_version": 4,
+    "status_counts": {
+      "fail": 5,
+      "invalid": 5,
+      "pass": 10
+    }
+  },
+  "fixture_license": "Apache-2.0 for original fixture content; upstream code is not vendored",
+  "fixtures": [
+    {
+      "bytes": 1156,
+      "path": "examples/day2.expected.json",
+      "sha256": "0838fd3d06368c8ecbd98d71b0e06dd592886fda69a7f5d2922a7c997ad0ad5e"
+    },
+    {
+      "bytes": 805,
+      "path": "examples/day2.json",
+      "sha256": "b7718042c0957cfb6ab49ebae62c37eb3ab362c4da24c619c3ca24056b2d8844"
+    },
+    {
+      "bytes": 1603,
+      "path": "examples/day3-mcp.expected.json",
+      "sha256": "fb978464b3f7756a9341edb766fb5b16cbdd66d420242f0db4c85f267fed26a4"
+    },
+    {
+      "bytes": 3070,
+      "path": "examples/day3-mcp.json",
+      "sha256": "78d1cf384f718eba4e8cebe394922291b7d12dab5b1860ced301d8d5e4ebab78"
+    },
+    {
+      "bytes": 1599,
+      "path": "examples/day3.expected.json",
+      "sha256": "95f09f870c8118ec9f5dbd9bd01fbafa7be41b848463216ebc0758768072814c"
+    },
+    {
+      "bytes": 1328,
+      "path": "examples/day3.json",
+      "sha256": "ffb3ca8b9261dcf1ed8bf097440ba7e92b448ec830690170349c8d41cacfde8c"
+    },
+    {
+      "bytes": 12114,
+      "path": "examples/day4.expected.json",
+      "sha256": "e2940990cbcb8be25aed33780c7a12ebb0e2e588a0e1cdecf60a779e6b103fbf"
+    },
+    {
+      "bytes": 44268,
+      "path": "examples/day4.json",
+      "sha256": "79623be68f4c0c16777ac97bb1d9b57eb9ffce9bb061a15358378be2cd1d5337"
+    },
+    {
+      "bytes": 1189,
+      "path": "examples/day5-negative.expected.json",
+      "sha256": "7d6fdd84c74ac1c50272462b1384efbfd03eae9f68724e879cf0c604e5177b00"
+    },
+    {
+      "bytes": 1327,
+      "path": "examples/day5-negative.json",
+      "sha256": "69cfadb2a0d5e0e686c3e2927efecb107fa624b33cc214383aa13bb03a91c91c"
+    },
+    {
+      "bytes": 1599,
+      "path": "examples/day5-recovery.expected.json",
+      "sha256": "95f09f870c8118ec9f5dbd9bd01fbafa7be41b848463216ebc0758768072814c"
+    },
+    {
+      "bytes": 1328,
+      "path": "examples/day5-recovery.json",
+      "sha256": "ffb3ca8b9261dcf1ed8bf097440ba7e92b448ec830690170349c8d41cacfde8c"
+    },
+    {
+      "bytes": 1599,
+      "path": "examples/day5.expected.json",
+      "sha256": "95f09f870c8118ec9f5dbd9bd01fbafa7be41b848463216ebc0758768072814c"
+    },
+    {
+      "bytes": 1328,
+      "path": "examples/day5.json",
+      "sha256": "ffb3ca8b9261dcf1ed8bf097440ba7e92b448ec830690170349c8d41cacfde8c"
+    },
+    {
+      "bytes": 212,
+      "path": "examples/expected.json",
+      "sha256": "0af38340834b3b9a2f13ead1465dca0249e8f3d00a12980446fac227fcdd123d"
+    },
+    {
+      "bytes": 42,
+      "path": "examples/inputs/request.json",
+      "sha256": "83121bdbbe7b33c32eb37ffc5cc6390893d768e51fd7bd2cb3e59bd73b11a781"
+    },
+    {
+      "bytes": 358,
+      "path": "examples/minimized/disclosure.json",
+      "sha256": "6a0663d523e3e5ed535db1836cc9537871619fdcc86808992d935cea5d5490c0"
+    },
+    {
+      "bytes": 42,
+      "path": "examples/minimized/inputs/artifact-000.txt",
+      "sha256": "83121bdbbe7b33c32eb37ffc5cc6390893d768e51fd7bd2cb3e59bd73b11a781"
+    },
+    {
+      "bytes": 1032,
+      "path": "examples/minimized/manifest.json",
+      "sha256": "e56aa446b0df70a9521041eecdd2a8f51efe78ee03244aa78dde8e751b8a736d"
+    },
+    {
+      "bytes": 171,
+      "path": "examples/negative.json",
+      "sha256": "d7c599c5e301f2d49db095b50a7c5275b67687a4db1d7c3628bf84748cc5018f"
+    },
+    {
+      "bytes": 230,
+      "path": "examples/sample.json",
+      "sha256": "8604d6da84ceee125cc9d503e421f25dbeda49b523c9c27aeca3c24c0d6c6f88"
+    },
+    {
+      "bytes": 13023,
+      "path": "benchmarks/day4-results.json",
+      "sha256": "b53c4c1c7b4ce2801b7fbcdc4d3204a0b8ea66ab7f12cb7b8904d74d973dd57a"
+    }
+  ],
+  "live_provider_probes": {
+    "reason": "no selected access or paid-request budget",
+    "status": "not-run"
+  },
+  "manifest_version": 1,
+  "release_version": "0.5.0rc1",
+  "source_provenance": "shipped examples are authored synthetic fixtures or locally captured synthetic SDK exports"
+}

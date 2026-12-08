@@ -44,3 +44,7 @@ Validate artifact/state/stub identity before replay. Minimized runs must retain 
 ## Day 4 corpus integrity
 
 Keep fixture labels independent of evaluator output. A benchmark pass means all labelled statuses and report checks matched; expected negative/invalid cases are not successful domain evaluations. Preserve exact denominators, input hashes, baseline limitations and descriptive timing. Never tune labels to conceal a failed case or publish real private inputs. No live requests are authorized by an offline benchmark.
+
+## Day 5 release invariants
+
+Keep 0.5.0rc1, profile selectors, manifest hashes, source/sdist contents and console commands consistent. Verify both wheel build paths outside the checkout. Preserve negative/recovery exit codes and existing outputs. Do not move a published tag, claim unexecuted live probes, vendor third-party code without provenance, or mark unsupported signature modes verified. Private plans and raw receipts remain ignored; public matrices/manifests contain only intentionally sanitized data.

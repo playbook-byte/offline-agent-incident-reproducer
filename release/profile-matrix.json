@@ -1,0 +1,44 @@
+{
+  "release_version": "0.5.0rc1",
+  "package": "offline_agent_incident",
+  "console_script": "offline-agent-incident-reproducer",
+  "python": {
+    "minimum": "3.10",
+    "ci": [
+      "3.10",
+      "3.12"
+    ]
+  },
+  "profiles": [
+    {
+      "selector": "unversioned",
+      "scope": "inline recorded outcomes"
+    },
+    {
+      "selector": "schema_version=2",
+      "scope": "root-confined input integrity and pinned deterministic stubs"
+    },
+    {
+      "selector": "recorded-incident-import-v1",
+      "trace_profiles": [
+        "recorded-state-events-v1",
+        "mcp-tool-pairs-2025-06-18-v1"
+      ]
+    },
+    {
+      "selector": "day4-labelled-corpus-v1",
+      "schema_version": 4
+    },
+    {
+      "console": "offline-agent-incident-export",
+      "scope": "explicit new-directory export of failure-preserving minimized recorded content"
+    }
+  ],
+  "limits": "Replay is deterministic only for explicit recorded outcomes, state guards and dependencies. Export retains original selected content and is not automatic anonymization. Deletion-1-minimal does not mean globally minimal, and reproduced recorded failures do not demonstrate live remediation.",
+  "network_runtime": "none for default offline workflows",
+  "optional_live_probe": {
+    "status": "not-run",
+    "required": "selected credentials and an explicit budget"
+  },
+  "signature_verification": "not-applicable"
+}

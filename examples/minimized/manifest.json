@@ -1,0 +1,46 @@
+{
+  "adapter_profile": "recorded-incident-import-v1",
+  "events": [
+    {
+      "id": "prepare",
+      "outcome": "ok",
+      "requires": [],
+      "requires_state": {
+        "attempt": 0
+      },
+      "state_patch": {
+        "ready": true
+      }
+    },
+    {
+      "id": "fail",
+      "outcome": "timeout",
+      "requires": [
+        "prepare"
+      ],
+      "requires_state": {
+        "ready": true
+      },
+      "state_patch": {
+        "attempt": 1
+      }
+    }
+  ],
+  "expected_failure": "timeout",
+  "initial_state": {
+    "attempt": 0
+  },
+  "initial_state_sha256": "3a2452dbd63e183e802d62272f35f356335b715039816870fed6ed802c3408f7",
+  "inputs": [
+    {
+      "bytes": 42,
+      "id": "request",
+      "path": "inputs/artifact-000.txt",
+      "sha256": "83121bdbbe7b33c32eb37ffc5cc6390893d768e51fd7bd2cb3e59bd73b11a781"
+    }
+  ],
+  "minimize": false,
+  "schema_version": 2,
+  "stub_registry_sha256": "c4175c63d0ec8673bba27e12028a077604a924a3f3c87da503cc3443dd39da27",
+  "trace_profile": "recorded-state-events-v1"
+}
