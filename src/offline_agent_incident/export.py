@@ -79,6 +79,11 @@ def export_bundle(payload, root, destination):
             or replay["original_replay"]["failure"] != report["original_replay"]["failure"]
         ):
             raise ValueError("exported failure signature changed")
+        from .inventory import verify_bundle, write_inventory
+
+        write_inventory(destination, replay["original_replay"]["failure"])
+        if not verify_bundle(destination)["passed"]:
+            raise ValueError("export inventory verification failed")
     except BaseException:
         # Only the exclusively created destination belongs to this operation.
         shutil.rmtree(destination)

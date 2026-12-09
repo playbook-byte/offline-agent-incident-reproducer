@@ -36,7 +36,7 @@ def generate(root):
         raise ValueError("corpus/report disagreement")
     return {
         "manifest_version": 1,
-        "release_version": "0.5.0rc1",
+        "release_version": "0.5.0rc2",
         "fixtures": inventory(root),
         "source_provenance": "shipped examples are authored synthetic fixtures or locally captured synthetic SDK exports",
         "fixture_license": "Apache-2.0 for original fixture content; upstream code is not vendored",

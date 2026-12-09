@@ -47,4 +47,8 @@ Keep fixture labels independent of evaluator output. A benchmark pass means all 
 
 ## Day 5 release invariants
 
-Keep 0.5.0rc1, profile selectors, manifest hashes, source/sdist contents and console commands consistent. Verify both wheel build paths outside the checkout. Preserve negative/recovery exit codes and existing outputs. Do not move a published tag, claim unexecuted live probes, vendor third-party code without provenance, or mark unsupported signature modes verified. Private plans and raw receipts remain ignored; public matrices/manifests contain only intentionally sanitized data.
+Keep 0.5.0rc2, profile selectors, manifest hashes, source/sdist contents and console commands consistent. Verify both wheel build paths outside the checkout. Preserve negative/recovery exit codes and existing outputs. Do not move a published tag, claim unexecuted live probes, vendor third-party code without provenance, or mark unsupported signature modes verified. Private plans and raw receipts remain ignored; public matrices/manifests contain only intentionally sanitized data.
+
+## Day 6 compatibility
+
+Document opt-in maintenance profiles and malformed-input boundaries. Preserve previous fixture outputs, root confinement and masked diagnostics. Candidate version is 0.5.0rc2; published v0.5.0rc1 stays immutable. Independently test regressions and installed CLI behavior.

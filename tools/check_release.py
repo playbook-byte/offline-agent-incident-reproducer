@@ -17,7 +17,7 @@ from pathlib import Path
 from release_manifest import validate
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "0.5.0rc1"
+VERSION = "0.5.0rc2"
 
 
 def run(command, cwd, expected=0):
@@ -101,6 +101,31 @@ def walkthrough(command, work, fixtures):
         if not receipt["failure_signature_preserved"] or not replay["passed"]:
             raise ValueError("installed export/replay failed")
         records.append({"fixture": "minimized-export-replay", "exit": 0, "matched_expected": True})
+        verifier = command.with_name("offline-agent-incident-verify")
+        verified = json.loads(run([verifier, "--bundle", destination], work).stdout)
+        if not verified["passed"] or verified["signature_verified"]:
+            raise ValueError("installed independent verification failed")
+        (destination / "disclosure.json").write_text("{}")
+        failed = json.loads(run([verifier, "--bundle", destination], work, 1).stdout)
+        if failed["passed"] or failed.get("reason") != "content_mismatch":
+            raise ValueError("installed verifier did not reject tampering")
+        records.append(
+            {
+                "fixture": "independent-inventory-positive-and-tamper",
+                "exit": 0,
+                "matched_expected": True,
+            }
+        )
+
+    for source in sorted(fixtures.glob("day6*.json")):
+        if source.name.endswith(".expected.json"):
+            continue
+        expected_code = 1 if "negative" in source.stem else 0
+        result = run([command, "--input", source], work, expected_code)
+        expected = json.loads(source.with_name(source.stem + ".expected.json").read_text())
+        if json.loads(result.stdout) != expected:
+            raise ValueError("Day 6 installed output drift")
+        records.append({"fixture": source.stem, "exit": expected_code, "matched_expected": True})
     duplicate = work / "duplicate.json"
     duplicate.write_text('{"duplicate":1,"duplicate":2}')
     output = work / "preserve.json"

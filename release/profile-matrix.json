@@ -1,5 +1,5 @@
 {
-  "release_version": "0.5.0rc1",
+  "release_version": "0.5.0rc2",
   "package": "offline_agent_incident",
   "console_script": "offline-agent-incident-reproducer",
   "python": {
@@ -40,5 +40,15 @@
     "status": "not-run",
     "required": "selected credentials and an explicit budget"
   },
-  "signature_verification": "not-applicable"
+  "signature_verification": "not-applicable",
+  "day6_maintenance": {
+    "selector": "recorded-bundle-inventory-v1",
+    "scope": "Export inventory and independent bundle verification",
+    "contract": "docs/day6-maintenance.md",
+    "live_acceptance": "not-run"
+  },
+  "additional_console_scripts": [
+    "offline-agent-incident-export",
+    "offline-agent-incident-verify"
+  ]
 }

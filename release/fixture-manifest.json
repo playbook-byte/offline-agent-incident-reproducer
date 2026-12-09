@@ -129,6 +129,6 @@
     "status": "not-run"
   },
   "manifest_version": 1,
-  "release_version": "0.5.0rc1",
+  "release_version": "0.5.0rc2",
   "source_provenance": "shipped examples are authored synthetic fixtures or locally captured synthetic SDK exports"
 }
